@@ -8,7 +8,8 @@
     "privacyRetention": "",
     "acceptingApplications": true,
     "supabaseUrl": "",
-    "supabaseAnonKey": ""
+    "supabaseAnonKey": "",
+    "useSharedSupabase": true
   },
   "companies": [
     {

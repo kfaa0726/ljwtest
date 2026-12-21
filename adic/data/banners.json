@@ -1,0 +1,35 @@
+{
+  "interval": 6000,
+  "items": [
+    {
+      "id": "tv-archive",
+      "category": "광고 아카이브",
+      "title": "그때 그 TV 광고",
+      "description": "1970년대부터 2010년까지, 시대를 담은 TV CF를 만나보세요.",
+      "href": "#archive",
+      "image": "./assets/banners/tv-archive.webp",
+      "alt": "필름 릴 옆에 놓인 옛날 브라운관 TV",
+      "active": true
+    },
+    {
+      "id": "print-ads",
+      "category": "해외광고",
+      "title": "세계의 광고를 한눈에",
+      "description": "해외 인쇄광고와 영상광고를 분야별로 살펴보세요.",
+      "href": "./overseas/",
+      "image": "./assets/banners/print-ads.webp",
+      "alt": "다양한 인쇄광고가 실린 잡지와 종이 자료",
+      "active": true
+    },
+    {
+      "id": "talent-bridge",
+      "category": "인재브릿지",
+      "title": "중소기업 인재브릿지",
+      "description": "참여기업과 채용공고를 확인하고 기업 참여를 신청하세요.",
+      "href": "./bridge/",
+      "image": "./assets/banners/talent-bridge.webp",
+      "alt": "함께 자료를 검토하는 두 명의 광고 기획자",
+      "active": true
+    }
+  ]
+}

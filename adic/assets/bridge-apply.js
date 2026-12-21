@@ -1,4 +1,4 @@
-import {$,areas,element,loadBridge,today,dateLabel,supabaseConfig,supa,applicationText,status} from "./bridge-core.js";
+import {$,areas,element,loadBridge,today,dateLabel,supabaseConfig,supa,applicationText,status} from "./bridge-core.js?v=shared-1";
 const form=$("#application-form"), output=$("#application-status");
 let data,config,prepared;
 for(const area of areas){

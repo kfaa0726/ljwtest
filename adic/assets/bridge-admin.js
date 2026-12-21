@@ -1,5 +1,5 @@
-import {$,element,areas,httpsUrl,loadBridge,status,today,publicKeyValid} from "./bridge-core.js";
-import {initOnline} from "./bridge-online.js";
+import {$,element,areas,httpsUrl,loadBridge,status,today,publicKeyValid,supabaseProject} from "./bridge-core.js?v=shared-1";
+import {initOnline} from "./bridge-online.js?v=shared-1";
 import "./bridge-vault.js";
 const endpoint="https://api.github.com/repos/kfaa0726/ljwtest/contents/adic/data/bridge.json";
 let data,baseline,token,sha,dirty=false,busy=false,tab="companies",editing;
@@ -19,7 +19,7 @@ const jobFields=[
 const settingFields=[
   ["programName","프로그램명","text",true],["deadline","모집 안내 마감일","date"],["launch","시작 일정","text",true],
   ["email","문의·신청 이메일","email",true],["phone","문의 전화","text",true],["acceptingApplications","기업 신청 접수 중","check"],
-  ["privacyRetention","개인정보 보유기간 안내","text"],["supabaseUrl","Supabase 프로젝트 URL","url"],
+  ["useSharedSupabase","KOSAC Supabase 공개 설정 공유","check"],["privacyRetention","개인정보 보유기간 안내","text"],["supabaseUrl","Supabase 프로젝트 URL","url"],
   ["supabaseAnonKey","Supabase 공개 키(anon 또는 publishable)","text"],
 ];
 function field(spec,value){
@@ -101,8 +101,36 @@ $("#record-form").addEventListener("submit",e=>{
   }catch(error){ghStatus(error.message,true);}
 });
 $("#record-cancel").addEventListener("click",()=>{$("#record-form").hidden=true;editing=undefined;});
+let checkSequence = 0;
+async function checkSupabase(settings) {
+  const sequence = ++checkSequence, node = $("#supabase-status"), project = supabaseProject(settings);
+  if (!project) { status(node, "사용할 Supabase 공개 설정이 없습니다.", true); return; }
+  const source = project.source === "shared" ? "KOSAC 공유 설정" : "별도 프로젝트 설정";
+  status(node, source + " 감지 · API 응답 확인 중입니다.");
+  try {
+    const response = await fetch(project.url + "/rest/v1/", {
+      headers: {"apikey":project.key, "Accept":"application/openapi+json"}, cache:"no-store", redirect:"error", signal:AbortSignal.timeout(10000)
+    });
+    if (sequence !== checkSequence) return;
+    if (response.ok) {
+      const spec = await response.json();
+      if (spec.paths?.["/rpc/submit_bridge_application"]) {
+        status(node, source + " · 접수 함수 API 확인. 관리자 권한과 실제 접수는 별도 테스트가 필요합니다.");
+      } else {
+        status(node, source + " · API는 응답했지만 접수 함수가 보이지 않습니다. bridge/setup.sql과 API 설정을 확인하세요.", true);
+      }
+    } else if (response.status === 404) {
+      status(node, source + " · API 문서를 찾지 못했습니다. 프로젝트와 API 설정을 확인하세요.", true);
+    } else {
+      status(node, source + " · API 응답 " + response.status + ". 프로젝트와 테이블 권한을 확인하세요.", true);
+    }
+  } catch {
+    if (sequence === checkSequence) status(node, source + " · API 응답을 확인하지 못했습니다. 네트워크와 프로젝트 상태를 확인하세요.", true);
+  }
+}
+$("#supabase-check").addEventListener("click", () => { if (data) checkSupabase(data.settings); });
 function renderSettings(){
-  $("#settings-fields").replaceChildren(...settingFields.map(s=>field(s,data.settings[s[0]]??(s[0]==="acceptingApplications"?true:""))));
+  $("#settings-fields").replaceChildren(...settingFields.map(s=>field(s,data.settings[s[0]]??(["acceptingApplications","useSharedSupabase"].includes(s[0])?true:""))));
 }
 $("#settings-form").addEventListener("submit",e=>{
   e.preventDefault();
@@ -112,7 +140,7 @@ $("#settings-form").addEventListener("submit",e=>{
       const u=new URL(s.supabaseUrl);
       if(u.protocol!=="https:"||!/^[a-z0-9-]+\.supabase\.co$/.test(u.hostname)||u.pathname!=="/"||u.search||u.hash||u.username||u.password||!publicKeyValid(s.supabaseAnonKey)||!s.privacyRetention)throw new Error("Supabase 프로젝트 URL, 공개 키와 보유기간을 확인해 주세요.");
     }
-    data.settings=s;initOnline(s);changed();
+    data.settings=s;initOnline(s);checkSupabase(s);changed();
   }catch(error){ghStatus(error.message,true);}
 });
 function encode(obj){
@@ -143,7 +171,7 @@ $("#github-form").addEventListener("submit",async e=>{
   try{
     const file=await github(candidate),remote=decode(file.content);
     if(dirty&&JSON.stringify(remote)!==baseline)throw new Error("GitHub에 새 변경이 있습니다. 현재 편집 내용을 보존하고 최신 내용을 확인해 주세요.");
-    if(!dirty){data=remote;switchTab(tab);initOnline(data.settings);}
+    if(!dirty){data=remote;switchTab(tab);initOnline(data.settings);checkSupabase(data.settings);}
     token=candidate;sha=file.sha;baseline=JSON.stringify(remote);$("#github-form").hidden=true;$("#github-disconnect").hidden=false;
     $("#github-publish").disabled=!dirty;ghStatus("GitHub에 연결했습니다.");
   }catch(error){ghStatus(error.message,true);}finally{busy=false;}
@@ -164,5 +192,5 @@ $("#github-publish").addEventListener("click",async()=>{
 document.querySelectorAll("[data-admin-tab]").forEach(b=>b.addEventListener("click",()=>switchTab(b.dataset.adminTab)));
 window.addEventListener("beforeunload",e=>{if(dirty)e.preventDefault();});
 try{
-  data=await loadBridge();baseline=JSON.stringify(data);switchTab(tab);initOnline(data.settings);ghStatus("공개 정보를 불러왔습니다. 저장하려면 GitHub에 연결하세요.");
+  data=await loadBridge();baseline=JSON.stringify(data);switchTab(tab);initOnline(data.settings);checkSupabase(data.settings);ghStatus("공개 정보를 불러왔습니다. 저장하려면 GitHub에 연결하세요.");
 }catch(error){ghStatus(error.message,true);$("#public-editor").hidden=true;}

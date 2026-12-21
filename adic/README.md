@@ -7,6 +7,14 @@
 - 기업 참여 신청 https://kfaa0726.github.io/ljwtest/adic/bridge/apply/
 - 인재브릿지 관리자 https://kfaa0726.github.io/ljwtest/adic/bridge/admin/
 
+## 메인 배너
+
+메인 상단 배너는 기본 3개를 6초마다 전환합니다. 이전·다음, 배너 선택, 일시정지와 키보드 조작을 지원합니다. 운영체제의 동작 줄이기 설정을 사용하면 자동재생을 시작하지 않습니다.
+
+배너 관리자 https://kfaa0726.github.io/ljwtest/adic/admin/banners/ 에서 이미지, 제목, 링크, 순서와 전환 시간을 편집합니다. 3:1 이미지를 권장합니다. 파일 업로드는 WebP로 압축합니다.
+
+기존 KOSAC의 `config.js` 공개 설정을 사용합니다. Supabase에 `adic/supabase/banners.sql`을 한 번 실행하면 배너 테이블이 생성됩니다. 기존 KOSAC 페이지 편집 권한을 가진 계정으로 로그인해 공개할 수 있습니다. SQL은 별도 ADIC 테이블과 정책을 만들며 기존 KOSAC 테이블을 수정하지 않습니다. 배너 테이블을 사용할 수 없으면 GitHub의 `adic/data/banners.json`을 사용합니다. Supabase가 정상 응답할 때는 Supabase 배너가 우선 표시됩니다.
+
 ## 공개 정보 관리
 
 관리자에서 기업 소개, 채용공고, 모집 안내와 신청 접수 여부를 편집합니다. GitHub에 저장할 때는 해당 저장소에만 적용되는 세분화 토큰에 Contents 읽기·쓰기 권한을 부여합니다. 토큰은 현재 탭 메모리에만 유지합니다. 변경 목록에 반영한 뒤 GitHub에 공개 정보 저장을 누릅니다. 파일 SHA가 달라지면 저장을 거부하므로 다른 관리자의 변경을 덮어쓰지 않습니다.
@@ -19,10 +27,10 @@
 
 온라인 접수를 사용하려면 다음 설정이 필요합니다.
 
-1. Supabase 전용 프로젝트를 만들고 SQL Editor에서 `bridge/setup.sql`을 실행합니다.
+1. 기존 KOSAC Supabase 공개 설정을 공유하거나 별도 프로젝트를 선택합니다. SQL Editor에서 `bridge/setup.sql`을 실행합니다.
 2. Authentication에서 관리자 계정을 만들고 해당 사용자 UUID를 확인합니다. SQL Editor에서 `insert into public.bridge_admins(user_id) values ('관리자-UUID');`를 실행합니다. 일반 가입은 프로젝트 Auth 설정에서 제한하세요.
 3. SQL Editor에서 실제 접수 기간을 설정합니다. 예를 들어 `update public.bridge_intake_settings set enabled = true, accept_until = date '2026-12-31' where singleton;`을 실행합니다. 접수를 중단할 때는 `enabled = false`로 변경합니다. 공개 페이지의 접수 여부와 마감일도 함께 맞춰 주세요.
-4. 인재브릿지 관리자에서 프로그램 설정에 프로젝트 URL, 공개 키(anon 또는 publishable), 실제 개인정보 보유기간 안내를 입력하고 GitHub에 저장합니다. 서비스 역할 키나 비밀 키를 입력하지 마세요.
+4. 인재브릿지 관리자에서 KOSAC 공유 설정을 선택하고 실제 개인정보 보유기간 안내를 입력해 GitHub에 저장합니다. 별도 프로젝트는 URL과 공개 키(anon 또는 publishable)를 함께 입력합니다. 서비스 역할 키나 비밀 키를 입력하지 마세요.
 5. 배포 후 신청 화면과 관리자 로그인으로 테스트 접수를 확인합니다. 신청 내역은 관리자 계정에만 조회·수정·삭제 권한이 있습니다. 사업자등록증은 별도 이메일로 받습니다.
 6. 운영 전 개인정보 처리 안내, 보유·파기 정책, 접근 권한, 백업, 스팸 방지 및 요청 제한을 운영기관 기준에 맞게 확인하세요. SQL은 이메일별 기본 접수 횟수만 제한합니다. 자동 파기는 설정되어 있지 않으므로 보유기간에 맞춰 별도 운영 절차를 마련하세요.
 

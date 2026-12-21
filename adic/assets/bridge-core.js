@@ -70,12 +70,19 @@ export function publicKeyValid(key) {
     return parts.length===3 && JSON.parse(atob(parts[1].replaceAll("-","+").replaceAll("_","/"))).role==="anon";
   }catch{return false;}
 }
-export function supabaseConfig(settings) {
+export function supabaseProject(settings = {}) {
+  const shared = window.KOSAC_CONFIG || {};
+  const explicit = Boolean(settings.supabaseUrl || settings.supabaseAnonKey);
+  const url = explicit ? settings.supabaseUrl : settings.useSharedSupabase !== false ? shared.SUPABASE_URL : "";
+  const key = explicit ? settings.supabaseAnonKey : settings.useSharedSupabase !== false ? shared.SUPABASE_ANON_KEY : "";
   try {
-    const u=new URL(settings.supabaseUrl||"");
-    if(u.protocol!=="https:" || !/^[a-z0-9-]+\.supabase\.co$/.test(u.hostname) || u.pathname!=="/" || u.search||u.hash||u.username||u.password || !publicKeyValid(settings.supabaseAnonKey) || !settings.privacyRetention?.trim()) return null;
-    return {url:u.origin,key:settings.supabaseAnonKey};
-  }catch{return null;}
+    const u = new URL(url || "");
+    if (u.protocol !== "https:" || !/^[a-z0-9-]+\.supabase\.co$/.test(u.hostname) || u.pathname !== "/" || u.search || u.hash || u.username || u.password || !publicKeyValid(key)) return null;
+    return {url:u.origin, key, source:explicit ? "custom" : "shared"};
+  } catch { return null; }
+}
+export function supabaseConfig(settings) {
+  return settings.privacyRetention?.trim() ? supabaseProject(settings) : null;
 }
 export async function supa(config,path,{method="GET",body,token,headers={}}={}) {
   const response=await fetch(config.url+path,{

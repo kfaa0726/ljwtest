@@ -9,6 +9,9 @@
   <link rel="stylesheet" href="./assets/style.css">
   <link rel="stylesheet" href="./assets/bridge.css?v=1">
   <link rel="stylesheet" href="./assets/gallery.css?v=original-lists">
+  <link rel="stylesheet" href="./assets/banner.css?v=1">
+  <script src="../config.js"></script>
+  <script type="module" src="./assets/banner-home.js?v=1"></script>
   <script type="module" src="./assets/public.js?v=original-lists"></script>
 </head>
 <body>
@@ -23,6 +26,24 @@
     </div>
   </header>
   <main id="main">
+    <section id="home-banners" class="home-banners wrap" aria-label="주요 소식 배너" aria-roledescription="캐러셀">
+      <div class="banner-frame">
+        <img id="banner-image" class="banner-image" src="./assets/banners/tv-archive.webp" alt="필름 릴 옆에 놓인 옛날 브라운관 TV" fetchpriority="high">
+        <div class="banner-copy" aria-live="off">
+          <p id="banner-category" class="banner-category">광고 아카이브</p>
+          <h2 id="banner-title" class="banner-title">그때 그 TV 광고</h2>
+          <p id="banner-description" class="banner-description">1970년대부터 2010년까지, 시대를 담은 TV CF를 만나보세요.</p>
+          <a id="banner-link" class="banner-link" href="#archive">자세히 보기 <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <div class="banner-controls" id="banner-controls" hidden>
+        <span id="banner-count" class="banner-count" aria-hidden="true">01 / 03</span>
+        <div id="banner-dots" class="banner-dots" role="group" aria-label="배너 선택"></div>
+        <button id="banner-prev" class="banner-control" type="button" aria-label="이전 배너">←</button>
+        <button id="banner-next" class="banner-control" type="button" aria-label="다음 배너">→</button>
+        <button id="banner-toggle" class="banner-control" type="button" aria-label="배너 자동재생 일시정지">일시정지</button>
+      </div>
+    </section>
     <section class="hero wrap" aria-labelledby="hero-title">
       <div class="hero-copy">
         <p class="hero-range">1970–2010</p>

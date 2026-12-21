@@ -1,4 +1,4 @@
-import {$,element,applicationLabels,supa,status,supabaseConfig} from "./bridge-core.js";
+import {$,element,applicationLabels,supa,status,supabaseConfig} from "./bridge-core.js?v=shared-1";
 const statuses=["접수","검토 중","승인","보완 요청","종료"];
 let config,token,items=[];
 const message=(m,e=false)=>status($("#online-status"),m,e);
