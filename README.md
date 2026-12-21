@@ -1,19 +1,23 @@
 # 광고정보센터
 
-광고 아카이브, 해외광고, 매거진·리포트와 중소기업 인재브릿지 공개 페이지 및 관리자입니다. `kfaa0726/ljwtest`의 `main` 브랜치에서 `adic/` 경로로 배포합니다. KOSAC 루트 페이지는 별도로 운영합니다.
+광고 아카이브, 해외광고, 매거진·리포트와 중소기업 인재브릿지 공개 페이지 및 관리자입니다. `kfaa0726/adic-site`의 `main` 브랜치 루트에서 배포하도록 준비한 구성입니다. KOSAC 저장소와 분리합니다.
 
-- 공개 홈페이지 https://kfaa0726.github.io/ljwtest/adic/
-- 인재브릿지 https://kfaa0726.github.io/ljwtest/adic/bridge/
-- 기업 참여 신청 https://kfaa0726.github.io/ljwtest/adic/bridge/apply/
-- 인재브릿지 관리자 https://kfaa0726.github.io/ljwtest/adic/bridge/admin/
+- 공개 홈페이지 https://new.adic.co.kr/
+- 인재브릿지 https://new.adic.co.kr/bridge/
+- 기업 참여 신청 https://new.adic.co.kr/bridge/apply/
+- 인재브릿지 관리자 https://new.adic.co.kr/bridge/admin/
+
+## 배포 준비
+
+GitHub Pages의 소스를 `main` 브랜치 루트로 설정하고 사용자 지정 도메인에 `new.adic.co.kr`을 지정합니다. Route 53의 `adic.co.kr` 호스팅 영역에 기존 레코드 충돌 여부를 확인한 뒤 `new` CNAME을 `kfaa0726.github.io`로 추가합니다. HTTPS 적용을 확인합니다. DNS 레코드는 이 저장소만으로 변경되지 않습니다.
 
 ## 메인 배너
 
 메인 상단 배너는 기본 3개를 6초마다 전환합니다. 이전·다음, 배너 선택, 일시정지와 키보드 조작을 지원합니다. 운영체제의 동작 줄이기 설정을 사용하면 자동재생을 시작하지 않습니다.
 
-배너 관리자 https://kfaa0726.github.io/ljwtest/adic/admin/banners/ 에서 이미지, 제목, 링크, 순서와 전환 시간을 편집합니다. 3:1 이미지를 권장합니다. 파일 업로드는 WebP로 압축합니다.
+배너 관리자 https://new.adic.co.kr/admin/banners/ 에서 이미지, 제목, 링크, 순서와 전환 시간을 편집합니다. 3:1 이미지를 권장합니다. 파일 업로드는 WebP로 압축합니다.
 
-기존 KOSAC의 `config.js` 공개 설정을 사용합니다. Supabase에 `adic/supabase/banners.sql`을 한 번 실행하면 배너 테이블이 생성됩니다. 기존 KOSAC 페이지 편집 권한을 가진 계정으로 로그인해 공개할 수 있습니다. SQL은 별도 ADIC 테이블과 정책을 만들며 기존 KOSAC 테이블을 수정하지 않습니다. 배너 테이블을 사용할 수 없으면 GitHub의 `adic/data/banners.json`을 사용합니다. Supabase가 정상 응답할 때는 Supabase 배너가 우선 표시됩니다.
+기존 KOSAC의 `config.js` 공개 설정을 사용합니다. Supabase에 `supabase/banners.sql`을 한 번 실행하면 배너 테이블이 생성됩니다. 기존 KOSAC 페이지 편집 권한을 가진 계정으로 로그인해 공개할 수 있습니다. SQL은 별도 ADIC 테이블과 정책을 만들며 기존 KOSAC 테이블을 수정하지 않습니다. 배너 테이블을 사용할 수 없으면 GitHub의 `data/banners.json`을 사용합니다. Supabase가 정상 응답할 때는 Supabase 배너가 우선 표시됩니다.
 
 ## 공개 정보 관리
 

@@ -2,7 +2,7 @@ import {el, make, safeLink, loadBanners, validateBanners, encodeJson, decodeJson
 import {bannerProject, readBannerRow, bannerLogin, writeBannerRow, bannerLogout} from "./banner-supabase.js";
 const project = bannerProject();
 let source = "loading", session, revision;
-const endpoint = "https://api.github.com/repos/kfaa0726/ljwtest/contents/adic/data/banners.json";
+const endpoint = "https://api.github.com/repos/kfaa0726/adic-site/contents/data/banners.json";
 let data, baseline, token, sha, dirty = false, busy = false, editing, uploaded = "";
 const message = (text, error = false) => { el("#banner-status").textContent = text; el("#banner-status").dataset.error = String(error); };
 const form = el("#edit-form"), panel = el("#edit-panel");

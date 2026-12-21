@@ -1,7 +1,7 @@
 import {$,element,areas,httpsUrl,loadBridge,status,today,publicKeyValid,supabaseProject} from "./bridge-core.js?v=shared-1";
 import {initOnline} from "./bridge-online.js?v=shared-1";
 import "./bridge-vault.js";
-const endpoint="https://api.github.com/repos/kfaa0726/ljwtest/contents/adic/data/bridge.json";
+const endpoint="https://api.github.com/repos/kfaa0726/adic-site/contents/data/bridge.json";
 let data,baseline,token,sha,dirty=false,busy=false,tab="companies",editing;
 const ghStatus=(m,e=false)=>status($("#github-status"),m,e);
 const uid=()=>crypto.randomUUID();

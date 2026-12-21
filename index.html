@@ -2,165 +2,116 @@
 <html lang="ko">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="KOSAC 대회 안내, 공지사항 및 대회 현장">
-  <title>대한민국 대학생 광고대회 | KOSAC</title>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&amp;display=swap">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
-  <link rel="stylesheet" href="./site.css">
-  <script defer src="./site-nav.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script defer src="./config.js"></script>
-  <script defer src="./notices.js"></script>
-  <script defer src="./kosac-collections.js?v=1"></script>
-  <script defer src="./kosac-content.js?v=2" data-page="index"></script>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="광고정보센터. 1970년대부터 2010년까지의 TV 광고와 업계 자료를 검색하세요.">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>광고정보센터 | TV 광고 아카이브</title>
+  <link rel="stylesheet" href="./assets/style.css">
+  <link rel="stylesheet" href="./assets/bridge.css?v=1">
+  <link rel="stylesheet" href="./assets/gallery.css?v=original-lists">
+  <link rel="stylesheet" href="./assets/banner.css?v=1">
+  <script src="./config.js"></script>
+  <script type="module" src="./assets/banner-home.js?v=1"></script>
+  <script type="module" src="./assets/public.js?v=original-lists"></script>
 </head>
 <body>
-<header>
-  <div class="wrap nav">
-    <div class="brand-group">
-      <a class="logo-link" href="./index.html" aria-current="page" aria-label="KOSAC 홈">
-        KOSAC
-      </a>
-
-      <div class="socials">
-        <a class="social-btn youtube" href="https://www.youtube.com/@kosac9720" target="_blank" rel="noopener noreferrer" aria-label="KOSAC YouTube">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.2 3.6-6.2 3.6Z"/>
-          </svg>
-        </a>
-
-        <a class="social-btn instagram" href="https://www.instagram.com/kosac_official" target="_blank" rel="noopener noreferrer" aria-label="KOSAC Instagram">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <defs>
-              <linearGradient id="igGradient" x1="0" y1="1" x2="1" y2="0">
-                <stop offset="0%" stop-color="#ffcc70"/>
-                <stop offset="38%" stop-color="#ff4b55"/>
-                <stop offset="70%" stop-color="#b33ab4"/>
-                <stop offset="100%" stop-color="#515bd4"/>
-              </linearGradient>
-            </defs>
-            <rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="url(#igGradient)" stroke-width="2"/>
-            <circle cx="12" cy="12" r="4" fill="none" stroke="url(#igGradient)" stroke-width="2"/>
-            <circle cx="17.5" cy="6.5" r="1.1" fill="url(#igGradient)"/>
-          </svg>
-        </a>
-      </div>
-      <p class="brand-caption">Korea Student Advertising<br>Competition</p>
-    </div>
-
-    <div class="header-right">
-      <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mainMenu">
-        메뉴
-      </button>
-
-      <nav class="menu" id="mainMenu" aria-label="주 메뉴">
-        <a href="./about.html"><span class="material-icons" aria-hidden="true">rocket_launch</span><span data-edit="nav_about_ko">KOSAC 소개</span><small lang="en" data-edit="nav_about_en">ABOUT KOSAC</small></a>
-        <a href="./guidelines.html"><span class="material-icons" aria-hidden="true">description</span><span data-edit="nav_guidelines_ko">시행요강</span><small lang="en" data-edit="nav_guidelines_en">REQUIREMENTS</small></a>
-        <a href="./registration.html"><span class="material-icons" aria-hidden="true">cloud_upload</span><span data-edit="nav_registration_ko">작품접수</span><small lang="en" data-edit="nav_registration_en">REGISTRATION</small></a>
-        <a href="./gallery.html"><span class="material-icons" aria-hidden="true">photo_library</span><span data-edit="nav_gallery_ko">갤러리</span><small lang="en" data-edit="nav_gallery_en">GALLERY</small></a>
-        <a href="./sponsors.html"><span class="material-icons" aria-hidden="true">groups</span><span data-edit="nav_sponsors_ko">후원사 소개</span><small lang="en" data-edit="nav_sponsors_en">SPONSORS</small></a>
-        <a href="./notices.html"><span class="material-icons" aria-hidden="true">campaign</span><span data-edit="nav_notices_ko">공지사항</span><small lang="en" data-edit="nav_notices_en">NOTICE &amp; NEWS</small></a>
+  <a class="skip" href="#main">본문 바로가기</a>
+  <header class="site-header">
+    <div class="masthead wrap">
+      <a class="brand" href="./" aria-label="광고정보센터 홈"><b>ADIC<span>.</span></b><span class="brand-name">광고정보센터</span></a>
+      <nav class="nav-links" aria-label="주 메뉴">
+        <a href="#archive">광고 아카이브</a><a href="./overseas/">해외광고</a><a href="./magazine/">매거진·리포트</a><a href="./bridge/">인재브릿지</a><a href="#notice">공지사항</a>
       </nav>
+      <a class="admin-link" href="./admin/">관리자 <span aria-hidden="true">↗</span></a>
     </div>
-  </div>
-</header>
-<main>
-  <section class="hero" aria-labelledby="heroHeading">
-    <h1 id="heroHeading" class="visually-hidden" data-edit="home_heading">대한민국 대학생 광고대회 KOSAC</h1>
-    <div class="wrap">
-      <div class="hero-banner"><img src="./assets/kosac-2026-finals.webp" data-edit-src="home_poster" data-edit-alt="home_poster_description" width="1496" height="852" alt="2026 KOSAC 영콘챌 전국대회. 11월 27일 금요일 13시부터 18시까지, 한국광고문화회관 2층 대회의장."></div>
-    </div>
-  </section>
-
-  <div class="wrap info-grid">
-    <section class="content" id="notice" aria-labelledby="noticeHeading">
-      <div class="section-head">
-        <h2 id="noticeHeading" data-edit="home_notice_heading">공지사항/뉴스</h2>
-        <a href="./notices.html" data-edit="home_more_notices">공지 더보기</a>
-      </div>
-      <a class="notice-row" href="./notices.html#finals"><span class="notice-title" data-edit="notice_finals_title">2026 KOSAC 영콘챌 전국대회 안내</span><span class="notice-date" data-edit="notice_finals_short">11.27(금)</span></a>
-      <div id="noticeBoard" aria-live="polite" data-limit="4">
-        <div class="empty">공지사항을 불러오는 중입니다.</div>
-      </div>
-      <p class="setup" id="setupWarning" hidden>실시간 공지를 불러올 수 없어 기본 안내를 표시합니다.</p>
-    </section>
-
-    <section class="content" id="contact" aria-labelledby="contactHeading">
-      <div class="section-head"><h2 id="contactHeading" data-edit="home_contact_title">CONTACT US</h2></div>
-      <div class="contact-row"><span>전화</span><strong id="phone">02-2144-0764</strong></div>
-      <div class="contact-row"><span>팩스</span><strong id="fax">02-2144-0759</strong></div>
-      <div class="contact-row"><span>이메일</span><strong id="email">kosac@ad.co.kr</strong></div>
-      <div class="contact-row"><span>주소</span><strong id="address">05510 서울시 송파구 올림픽로 35길 137(신천동) 한국광고문화회관 901호</strong></div>
-    </section>
-  </div>
-
-  <section class="wrap gallery" id="gallery" aria-labelledby="galleryHeading">
-    <div class="section-head">
-      <h2 id="galleryHeading" data-edit="home_gallery_heading">코삭 갤러리</h2>
-      <a href="./gallery.html" data-edit="home_more_gallery">더보기</a>
-    </div>
-    <div class="gallery-grid">
-      <a href="./gallery.html#photo-5"><img src="./assets/gallery/kosac-a5.webp" data-edit-src="gallery_image_5" data-edit-alt="gallery_label_5" alt="2026 KOSAC 영코삭 시상식" loading="lazy"></a>
-      <a href="./gallery.html#photo-4"><img src="./assets/gallery/kosac-a4.webp" data-edit-src="gallery_image_4" data-edit-alt="gallery_label_4" alt="2026 KOSAC 전국대회 시상식" loading="lazy"></a>
-      <a href="./gallery.html#photo-3"><img src="./assets/gallery/kosac-a3.webp" data-edit-src="gallery_image_3" data-edit-alt="gallery_label_3" alt="2026 KOSAC 전국대회 발표 2" loading="lazy"></a>
-      <a href="./gallery.html#photo-2"><img src="./assets/gallery/kosac-a2.webp" data-edit-src="gallery_image_2" data-edit-alt="gallery_label_2" alt="2026 KOSAC 전국대회 발표 1" loading="lazy"></a>
-      <a href="./gallery.html#photo-1"><img src="./assets/gallery/kosac-a1.webp" data-edit-src="gallery_image_1" data-edit-alt="gallery_label_1" alt="2026 KOSAC 전국대회 현장" loading="lazy"></a>
-    </div>
-  </section>
-
-  <section class="wrap sponsor-promo" aria-labelledby="sponsorPromoHeading">
-    <h2 id="sponsorPromoHeading" lang="en" data-edit="home_sponsor_title">2026 KOSAC : Korea Student Advertising Competition</h2>
-    <a href="./sponsors.html" data-edit-href="home_sponsor_link">
-      <picture>
-        <source media="(max-width: 620px)" srcset="./assets/sponsors/banner-mobile.png" data-edit-srcset="home_sponsor_mobile" width="458" height="250">
-        <img src="./assets/sponsors/banner.png" data-edit-src="home_sponsor_banner" width="550" height="214" alt="KOSAC 인턴십 후원사 소개 보기" loading="lazy">
-      </picture>
-    </a>
-  </section>
-
-  <section class="hosts">
-    <div class="wrap">
-      <div class="host-grid">
-        <div class="host-card">
-          <span>주최</span>
-          <strong data-edit="home_host">문화체육관광부</strong>
-        </div>
-        <div class="host-card">
-          <span>주관</span>
-          <strong data-edit="home_organizer">한국광고총연합회</strong>
+  </header>
+  <main id="main">
+    <section id="home-banners" class="home-banners wrap" aria-label="주요 소식 배너" aria-roledescription="캐러셀">
+      <div class="banner-frame">
+        <img id="banner-image" class="banner-image" src="./assets/banners/tv-archive.webp" alt="필름 릴 옆에 놓인 옛날 브라운관 TV" fetchpriority="high">
+        <div class="banner-copy" aria-live="off">
+          <p id="banner-category" class="banner-category">광고 아카이브</p>
+          <h2 id="banner-title" class="banner-title">그때 그 TV 광고</h2>
+          <p id="banner-description" class="banner-description">1970년대부터 2010년까지, 시대를 담은 TV CF를 만나보세요.</p>
+          <a id="banner-link" class="banner-link" href="#archive">자세히 보기 <span aria-hidden="true">↗</span></a>
         </div>
       </div>
-    </div>
-  </section>
-</main>
-<footer>
-  <span data-edit="shared_footer_title">대한민국 대학생 광고대회 KOSAC</span>
-  <a href="./index.html#contact" data-edit="shared_footer_contact">사무국 연락처</a>
-</footer>
-<div class="modal" id="noticeModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-  <div class="modal-panel">
-    <div class="modal-head">
-      <h3 id="modalTitle"></h3>
-      <button class="close" id="closeModal" type="button" aria-label="닫기">×</button>
-    </div>
-    <div class="modal-body">
-      <div class="modal-meta">
-        <span class="notice-tag" id="modalCategory"></span>
-        <span class="notice-tag" id="modalDate"></span>
+      <div class="banner-controls" id="banner-controls" hidden>
+        <span id="banner-count" class="banner-count" aria-hidden="true">01 / 03</span>
+        <div id="banner-dots" class="banner-dots" role="group" aria-label="배너 선택"></div>
+        <button id="banner-prev" class="banner-control" type="button" aria-label="이전 배너">←</button>
+        <button id="banner-next" class="banner-control" type="button" aria-label="다음 배너">→</button>
+        <button id="banner-toggle" class="banner-control" type="button" aria-label="배너 자동재생 일시정지">일시정지</button>
       </div>
-      <div class="body" id="modalBody"></div>
-
-      <div class="modal-actions" id="modalActions">
-        <a class="modal-action primary" id="modalFile" href="#" target="_blank" rel="noopener">
-          첨부파일 다운로드
-        </a>
-        <a class="modal-action" id="modalLink" href="#" target="_blank" rel="noopener">
-          관련 링크 열기
-        </a>
+    </section>
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="hero-range">1970–2010</p>
+        <h1 id="hero-title">한국 TV 광고<br>아카이브</h1>
+        <p class="hero-description">브랜드와 광고 제목으로 그 시절 TV CF를 찾아보세요.</p>
+        <form id="search" class="search" role="search">
+          <label class="sr-only" for="query">광고정보센터 통합검색</label>
+          <input id="query" name="q" type="search" placeholder="브랜드, 광고 제목, 등록 연도" maxlength="120">
+          <button type="submit"><span class="search-icon" aria-hidden="true"></span>검색</button>
+        </form>
       </div>
+      <div id="featured-ad" class="featured-ad"></div>
+    </section>
+    <div class="wrap">
+      <section class="bridge-home-link" aria-label="인재브릿지 안내">
+        <div><p>기업과 인재</p><h2>중소기업 인재브릿지</h2><span>참여기업과 채용공고를 살펴보고 기업 참여를 신청하세요.</span></div>
+        <a href="./bridge/">인재브릿지 바로가기 <span aria-hidden="true">↗</span></a>
+      </section>
+      <section id="bulletin" class="bulletin" aria-label="운영 안내" hidden>
+        <span>운영 안내</span><button id="bulletin-button" type="button"></button>
+      </section>
+      <section id="archive" class="section" aria-labelledby="archive-title">
+        <div class="section-heading">
+          <h2 id="archive-title" tabindex="-1">TV CF 둘러보기</h2>
+          <a class="external" href="https://www.adic.or.kr/search/ad/metaSearch.cjsp">기존 광고물DB ↗</a>
+        </div>
+        <div id="periods" class="periods" role="group" aria-label="등록 연대"></div>
+        <div class="archive-toolbar">
+          <p id="result-count" class="muted result-count" role="status">자료를 불러오는 중입니다.</p>
+          <div class="archive-controls">
+            <label class="sr-only" for="archive-media">광고 매체</label>
+            <select id="archive-media"></select>
+            <label class="sr-only" for="archive-sort">정렬</label>
+            <select id="archive-sort"><option value="recent">최신 등록순</option><option value="oldest">오래된 등록순</option><option value="brand">브랜드순</option></select>
+            <div class="view-options" role="group" aria-label="보기 방식">
+              <button id="grid-view" type="button" aria-pressed="true" aria-label="카드 보기"><i class="grid-icon" aria-hidden="true"></i></button>
+              <button id="list-view" type="button" aria-pressed="false" aria-label="목록 보기"><i class="list-icon" aria-hidden="true"></i></button>
+            </div>
+          </div>
+        </div>
+        <div id="archive-results"></div>
+        <p id="date-note" class="muted date-note">등록일은 광고정보센터 표기를 기준으로 합니다.</p>
+      </section>
+      <section id="information" class="section" aria-labelledby="information-title">
+        <div class="section-heading"><div><h2 id="information-title">매거진·애드월드</h2></div></div>
+        <div id="information-results" class="info-grid"></div>
+      </section>
+      <section id="notice" class="section notice" aria-labelledby="notice-title">
+        <div class="section-heading"><div><h2 id="notice-title">공지사항</h2></div></div>
+        <div id="notice-results"></div>
+      </section>
     </div>
-  </div>
-</div>
+  </main>
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div><a class="brand" href="./"><b>ADIC<span>.</span></b><span class="brand-name">광고정보센터</span></a><p>한국광고총연합회 · 광고정보센터</p></div>
+      <div class="footer-links"><a href="https://www.adic.co.kr/">한국광고총연합회 ↗</a><a href="https://www.ad.co.kr/helpdesk/faq/list.cjsp">기존 고객센터 ↗</a><a href="./admin/">관리자</a></div>
+    </div>
+  </footer>
+  <dialog id="detail" aria-labelledby="detail-title">
+    <div class="dialog-top"><span id="detail-type" class="overline"></span><form method="dialog"><button class="close" aria-label="닫기">×</button></form></div>
+    <h2 id="detail-title"></h2>
+    <p id="detail-meta"></p>
+    <video id="detail-video" controls playsinline preload="none" aria-label="광고 영상" hidden></video>
+    <p id="video-error" class="muted" role="status" hidden>영상을 불러오지 못했습니다. 원문 페이지에서 확인할 수 있습니다.</p>
+    <img id="detail-image" alt="" hidden>
+    <p id="detail-body"></p>
+    <a id="detail-link" class="external" target="_blank" rel="noopener noreferrer" hidden>원문 또는 자료 열기 ↗</a>
+  </dialog>
 </body>
 </html>

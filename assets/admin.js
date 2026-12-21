@@ -1,7 +1,7 @@
 import { element, httpsUrl, kinds, media, readContent, recent, select } from "./shared.js";
 
-const repository = "kfaa0726/ljwtest";
-const endpoint = `https://api.github.com/repos/${repository}/contents/adic/data/content.json`;
+const repository = "kfaa0726/adic-site";
+const endpoint = `https://api.github.com/repos/${repository}/contents/data/content.json`;
 const tokenForm = select("#token-form");
 const editor = select("#editor-form");
 const publish = select("#publish");
@@ -110,7 +110,7 @@ function markChanged() {
 }
 
 async function github({ auth, body } = {}) {
-  const response = await fetch(endpoint, {
+  const response = await fetch(body ? endpoint : endpoint + "?ref=main", {
     method: body ? "PUT" : "GET",
     headers: {
       Accept: "application/vnd.github+json",
@@ -193,7 +193,7 @@ publish.addEventListener("click", async () => {
   try {
     const result = await github({
       auth: credentials,
-      body: { message: "광고정보센터 공개 콘텐츠 업데이트", content: encodeContent(data), sha: baseSha },
+      body: { message: "광고정보센터 공개 콘텐츠 업데이트", content: encodeContent(data), sha: baseSha, branch: "main" },
     });
     baseSha = result.content.sha;
     dirty = false;
