@@ -1,3 +1,4 @@
+import { catalogPager, loadOriginalLists, mergeOriginalLists } from "./catalog.js";
 import { collections, element, httpsUrl, kinds, media, readContent, recent, select } from "./shared.js";
 
 const archiveResults = select("#archive-results");
@@ -168,26 +169,10 @@ function resultTable(matches) {
   return table;
 }
 
-function pager(total) {
-  const nav = element("nav", undefined, "pager");
-  nav.setAttribute("aria-label", "자료 목록 페이지");
-  const current = element("span", `${pageNumber} / ${total}`, "muted");
-  const previous = pageButton("이전", -1, pageNumber === 1);
-  const next = pageButton("다음", 1, pageNumber === total);
-  nav.append(previous, current, next);
-  return nav;
-}
-
-function pageButton(label, offset, disabled) {
-  const button = element("button", label, "secondary");
-  button.type = "button";
-  button.disabled = disabled;
-  button.addEventListener("click", () => {
-    pageNumber += offset;
-    renderArchive();
-    archiveTitle.focus();
-  });
-  return button;
+function goToPage(nextPage) {
+  pageNumber = nextPage;
+  renderArchive();
+  archiveTitle.focus();
 }
 
 function renderArchive() {
@@ -224,7 +209,7 @@ function renderArchive() {
   const entries = matches.slice(start, start + pageSize);
   archiveResults.append(layout === "grid" ? resultCards(entries) : resultTable(entries));
   const total = Math.ceil(matches.length / pageSize);
-  if (total > 1) archiveResults.append(pager(total));
+  if (total > 1) archiveResults.append(catalogPager(pageNumber, total, goToPage));
 }
 
 function inPeriod(date, selected) {
@@ -334,11 +319,14 @@ try {
   const mediaRequest = fetch(new URL("../data/previews.json", import.meta.url))
     .then((response) => response.ok ? response.json() : {})
     .catch(() => ({}));
-  const [data, mediaData] = await Promise.all([
+  const [data, mediaData, original] = await Promise.all([
     readContent(new URL("../data/content.json", import.meta.url)),
     mediaRequest,
+    loadOriginalLists(["1970", "1980"]),
   ]);
-  items = data.items.filter((item) => item && Object.hasOwn(kinds, item.kind) && typeof item.title === "string");
+  const local = data.items.filter((item) => item && Object.hasOwn(kinds, item.kind) && typeof item.title === "string");
+  items = mergeOriginalLists(original.items, local);
+  if (original.incomplete) select("#date-note").textContent += " 원본 목록 일부를 불러오지 못했습니다.";
   previews = mediaData || {};
   ready = true;
   renderArchive();

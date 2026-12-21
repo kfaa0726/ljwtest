@@ -1,0 +1,72 @@
+{
+  "1970": {
+    "files": [
+      "1970-01.json.gz"
+    ],
+    "count": 961,
+    "sourceCount": 961,
+    "pages": 49
+  },
+  "1980": {
+    "files": [
+      "1980-01.json.gz",
+      "1980-02.json.gz",
+      "1980-03.json.gz"
+    ],
+    "count": 4022,
+    "sourceCount": 4022,
+    "pages": 202
+  },
+  "print": {
+    "files": [
+      "print-01.json.gz",
+      "print-02.json.gz",
+      "print-03.json.gz"
+    ],
+    "count": 3206,
+    "sourceCount": 3206,
+    "pages": 161
+  },
+  "video": {
+    "files": [
+      "video-new.json.gz",
+      "video-01.json.gz",
+      "video-02.json.gz",
+      "video-03.json.gz",
+      "video-04.json.gz",
+      "video-05.json.gz",
+      "video-06.json.gz",
+      "video-07.json.gz",
+      "video-08.json.gz",
+      "video-09.json.gz",
+      "video-10.json.gz",
+      "video-11.json.gz",
+      "video-12.json.gz",
+      "video-13.json.gz",
+      "video-14.json.gz"
+    ],
+    "count": 20889,
+    "sourceCount": 20889,
+    "pages": 1045
+  },
+  "mag": {
+    "files": [
+      "mag-01.json.gz",
+      "mag-02.json.gz",
+      "mag-03.json.gz",
+      "mag-04.json.gz",
+      "mag-05.json.gz",
+      "mag-06.json.gz",
+      "mag-07.json.gz",
+      "mag-08.json.gz",
+      "mag-09.json.gz",
+      "mag-10.json.gz",
+      "mag-11.json.gz",
+      "mag-12.json.gz",
+      "mag-13.json.gz"
+    ],
+    "count": 15019,
+    "sourceCount": 15019,
+    "pages": 1502
+  }
+}

@@ -1,3 +1,4 @@
+import { catalogPager, loadOriginalLists, mergeOriginalLists } from "./catalog.js";
 import { collections, element, httpsUrl, kinds, readContent, recent, select } from "./shared.js";
 
 const view = document.body.dataset.collection;
@@ -11,6 +12,9 @@ const dialog = select("#creative");
 let items = [];
 let category = sections.includes(location.hash.slice(1)) ? location.hash.slice(1) : "";
 let ready = false;
+let incomplete = false;
+const pages = new Map();
+const pageSize = 12;
 
 function youtubeId(value) {
   const source = httpsUrl(value);
@@ -62,7 +66,8 @@ function openAd(item) {
 
   const id = item.kind === "overseas-video" ? youtubeId(item.url) : "";
   const source = httpsUrl(item.url);
-  const mp4 = item.kind === "overseas-video" && source && /\.mp4$/i.test(new URL(source).pathname);
+  const video = httpsUrl(item.video) || source;
+  const mp4 = item.kind === "overseas-video" && video && /\.mp4$/i.test(new URL(video).pathname);
   if (id) {
     const player = element("iframe", undefined, "creative-player");
     player.src = `https://www.youtube-nocookie.com/embed/${id}`;
@@ -72,8 +77,9 @@ function openAd(item) {
     area.append(player);
   } else if (mp4) {
     const player = element("video", undefined, "creative-player");
-    player.src = source;
+    player.src = video;
     player.controls = true;
+    player.preload = "none";
     player.playsInline = true;
     area.append(player);
   } else {
@@ -112,6 +118,11 @@ function adCard(item) {
 
 function publicationCard(item) {
   const card = element("article", undefined, "publication-card");
+  if (item.imported && coverUrl(item)) {
+    const thumbnail = element("div", undefined, "column-thumbnail");
+    addImage(thumbnail, coverUrl(item), "");
+    card.append(thumbnail);
+  }
   if (details(item)) card.append(element("p", details(item), "publication-publisher"));
   card.append(element("h3", item.title));
   if (item.body) card.append(element("p", item.body, "publication-description"));
@@ -136,7 +147,9 @@ function render() {
   filters.querySelectorAll("button").forEach((button) => {
     button.setAttribute("aria-pressed", String(button.dataset.category === category));
   });
-  status.textContent = tokens.length ? `검색 결과 ${matches.length}건` : `${kinds[category] || "전체"} ${matches.length}건`;
+  const count = matches.length.toLocaleString("ko-KR");
+  const result = tokens.length ? `검색 결과 ${count}건` : `${kinds[category] || "전체"} ${count}건`;
+  status.textContent = incomplete ? result + " · 원본 목록 일부를 불러오지 못했습니다." : result;
   list.replaceChildren();
   if (!matches.length) {
     list.append(element("p", tokens.length ? "검색 조건에 맞는 자료가 없습니다." : "등록된 자료가 없습니다.", "empty"));
@@ -146,13 +159,34 @@ function render() {
   for (const kind of visible) {
     const entries = matches.filter((item) => item.kind === kind);
     if (!entries.length) continue;
-    const section = element("section", undefined, "collection-section");
-    const title = element("h2", kinds[kind]);
-    const grid = element("div", undefined, ads ? "international-grid" : "publication-grid");
-    grid.append(...entries.map(ads ? adCard : publicationCard));
-    section.append(title, grid);
-    list.append(section);
+    if (kind === "magazine") {
+      const publications = entries.filter((item) => !item.imported);
+      if (publications.length) renderSection(kind, "광고회사 매거진", publications, "publishers");
+      const articles = entries.filter((item) => item.imported);
+      if (articles.length) renderSection(kind, "매거진 기사", articles, "columns");
+    } else {
+      renderSection(kind, kinds[kind], entries, kind);
+    }
   }
+}
+
+function renderSection(kind, label, entries, key) {
+  const section = element("section", undefined, "collection-section");
+  const heading = element("h2", label);
+  heading.id = `collection-${key}`;
+  heading.tabIndex = -1;
+  const grid = element("div", undefined, ads ? "international-grid" : "publication-grid");
+  const total = Math.ceil(entries.length / pageSize);
+  const page = Math.min(pages.get(key) || 1, total);
+  const start = (page - 1) * pageSize;
+  grid.append(...entries.slice(start, start + pageSize).map(ads ? adCard : publicationCard));
+  section.append(heading, grid);
+  if (total > 1) section.append(catalogPager(page, total, (next) => {
+    pages.set(key, next);
+    render();
+    document.getElementById(heading.id).focus();
+  }, `${label} 페이지`));
+  list.append(section);
 }
 
 for (const kind of ["", ...sections]) {
@@ -162,6 +196,7 @@ for (const kind of ["", ...sections]) {
   button.addEventListener("click", () => {
     if (!ready) return;
     category = kind;
+    pages.clear();
     history.replaceState(null, "", kind ? `#${kind}` : location.pathname + location.search);
     render();
   });
@@ -170,13 +205,25 @@ for (const kind of ["", ...sections]) {
 
 select("#collection-search").addEventListener("submit", (event) => {
   event.preventDefault();
-  if (ready) render();
+  if (ready) {
+    pages.clear();
+    render();
+  }
 });
-queryField.addEventListener("search", () => { if (ready && !queryField.value) render(); });
+queryField.addEventListener("search", () => {
+  if (!ready || queryField.value) return;
+  pages.clear();
+  render();
+});
 
 try {
-  const data = await readContent(new URL("../data/content.json", import.meta.url));
-  items = data.items.filter((item) => item && sections.includes(item.kind) && typeof item.title === "string");
+  const [data, original] = await Promise.all([
+    readContent(new URL("../data/content.json", import.meta.url)),
+    loadOriginalLists(ads ? ["print", "video"] : ["mag"]),
+  ]);
+  const local = data.items.filter((item) => item && sections.includes(item.kind) && typeof item.title === "string");
+  items = mergeOriginalLists(original.items, local);
+  incomplete = original.incomplete;
   ready = true;
   render();
 } catch {
