@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'">
+  <title>콘텐츠 관리자 | 광고정보센터 ADIC</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <script type="module" src="../assets/admin.js"></script>
+</head>
+<body>
+  <header class="site-header"><div class="masthead wrap">
+    <a class="brand" href="../"><b>ADIC<span>.</span></b><span class="brand-name">광고정보센터</span></a>
+    <a class="admin-link" href="../">공개 홈페이지 ↗</a>
+  </div></header>
+  <main class="wrap admin-main">
+    <h1>콘텐츠 관리자</h1>
+    <p>공지사항, 광고물과 업계 자료를 등록하고 공개 홈페이지에 반영합니다.</p>
+    <section class="admin-section" aria-labelledby="connect-title">
+      <h2 id="connect-title">GitHub 연결</h2>
+      <p class="muted"><a id="repo-link" class="external" href="https://github.com/kfaa0726/ljwtest">kfaa0726/ljwtest ↗</a> 저장소의 콘텐츠를 편집합니다.</p>
+      <p class="muted">이 저장소에만 적용되는 <a class="external" href="https://github.com/settings/personal-access-tokens" target="_blank" rel="noopener noreferrer">세분화된 액세스 토큰 ↗</a>에 <strong>Contents: Read and write</strong> 권한을 지정해 연결하세요. 이 화면은 광고정보센터 콘텐츠 파일만 수정하며, 토큰 자체의 권한은 저장소 단위로 부여됩니다. 토큰은 현재 탭의 메모리에만 유지됩니다.</p>
+      <form id="token-form" class="token-form">
+        <label>GitHub 액세스 토큰<input id="token" type="password" placeholder="github_pat_…" autocomplete="off" spellcheck="false" required></label>
+        <button class="primary" id="connect">연결</button>
+      </form>
+      <div class="admin-actions">
+        <button type="button" id="disconnect" class="secondary" hidden>연결 해제</button>
+        <button type="button" id="publish" class="primary" disabled>GitHub에 저장 및 공개</button>
+        <a class="external" id="commit-link" hidden>저장 커밋 확인 ↗</a>
+      </div>
+      <p id="manager-status" role="status" aria-live="polite">공개 데이터를 불러오는 중입니다.</p>
+    </section>
+    <div id="workspace" hidden>
+      <section class="admin-section" aria-labelledby="featured-title">
+        <h2 id="featured-title">홈 운영 안내</h2>
+        <label class="sr-only" for="featured">홈 상단에 표시할 공지</label>
+        <select id="featured"></select>
+      </section>
+      <section class="admin-section" id="editor" aria-labelledby="editor-title">
+        <h2 id="editor-title">새 콘텐츠 등록</h2>
+        <form id="editor-form">
+          <div class="form-grid">
+            <label>구분<select id="kind" name="kind"></select></label>
+            <label>게시일<input name="date" type="date"></label>
+            <label class="wide">제목<input name="title" maxlength="160" required></label>
+            <label id="media-field" hidden>광고 매체<select id="media" name="media"></select></label>
+            <label id="brand-field" hidden>브랜드·광고주<input name="brand" maxlength="100"></label>
+            <label>자료·영상 링크<input name="url" type="url" maxlength="2000" placeholder="https://"></label>
+            <label>썸네일 이미지 링크<input name="image" type="url" maxlength="2000" placeholder="https://"></label>
+            <label class="wide">본문<textarea name="body" maxlength="12000" rows="5"></textarea></label>
+          </div>
+          <div class="admin-actions">
+            <button id="apply" class="primary">변경 목록에 추가</button>
+            <button type="button" id="cancel" class="secondary" hidden>편집 취소</button>
+          </div>
+        </form>
+      </section>
+      <section class="admin-section" aria-labelledby="records-title">
+        <h2 id="records-title">등록된 콘텐츠</h2>
+        <label class="sr-only" for="record-filter">목록 구분</label>
+        <select id="record-filter"></select>
+        <div id="records"></div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

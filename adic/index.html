@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="광고정보센터 임시 홈페이지. 광고 아카이브, 업계 동향과 자료를 검색하고 운영 안내를 확인하세요.">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>광고정보센터 ADIC</title>
+  <link rel="stylesheet" href="./assets/style.css">
+  <script type="module" src="./assets/public.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">본문 바로가기</a>
+  <header class="site-header">
+    <div class="masthead wrap">
+      <a class="brand" href="./" aria-label="광고정보센터 홈"><b>ADIC<span>.</span></b><span class="brand-name">광고정보센터</span></a>
+      <a class="admin-link" href="./admin/">관리자 <span aria-hidden="true">↗</span></a>
+    </div>
+    <nav class="main-nav" aria-label="주 메뉴">
+      <div class="wrap nav-links">
+        <a href="#archive">광고물DB</a><a href="#magazine">매거진</a><a href="#resources">전문자료</a><a href="#trends">광고계동향</a><a href="https://adacademy.ad.co.kr/">광고교육 ↗</a><a href="#world">애드월드</a><a href="#jobs">채용정보</a><a href="#notice">공지사항</a>
+      </div>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="overline">ADVERTISING INFORMATION CENTER</p>
+        <h1 id="hero-title">한국 광고의<br>기록을 만나다<span>.</span></h1>
+        <p class="hero-description">광고 아카이브부터 업계 동향까지.<br>광고정보센터에서 필요한 자료를 찾아보세요.</p>
+        <form id="search" class="search" role="search">
+          <label class="sr-only" for="query">광고정보센터 통합검색</label>
+          <input id="query" name="q" type="search" placeholder="광고명, 브랜드, 자료명 검색" maxlength="120">
+          <button type="submit">검색 <span aria-hidden="true">↗</span></button>
+        </form>
+      </div>
+      <div class="hero-image" aria-hidden="true"><span>ADIC / 광고 아카이브</span></div>
+    </section>
+    <div class="wrap">
+      <section id="bulletin" class="bulletin" aria-label="운영 안내" hidden>
+        <span>운영 안내</span><button id="bulletin-button" type="button"></button>
+      </section>
+      <section id="archive" class="section" aria-labelledby="archive-title">
+        <div class="section-heading">
+          <div><p class="overline">AD ARCHIVE</p><h2 id="archive-title" tabindex="-1">광고 아카이브</h2></div>
+          <a class="external" href="https://www.adic.or.kr/search/ad/metaSearch.cjsp">기존 광고물DB ↗</a>
+        </div>
+        <div id="filters" class="filters" aria-label="광고 매체 선택"></div>
+        <div id="archive-results"></div>
+      </section>
+      <section id="information" class="section" aria-labelledby="information-title">
+        <div class="section-heading"><div><p class="overline">INDUSTRY &amp; RESOURCES</p><h2 id="information-title">광고계 소식과 자료</h2></div></div>
+        <div id="information-results" class="info-grid"></div>
+      </section>
+      <section id="notice" class="section notice" aria-labelledby="notice-title">
+        <div class="section-heading"><div><p class="overline">NOTICE</p><h2 id="notice-title">공지사항</h2></div></div>
+        <div id="notice-results"></div>
+      </section>
+    </div>
+  </main>
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div><a class="brand" href="./"><b>ADIC<span>.</span></b><span class="brand-name">광고정보센터</span></a><p>한국광고총연합회 · 광고정보센터 임시 홈페이지</p></div>
+      <div class="footer-links"><a href="https://www.adic.co.kr/">한국광고총연합회 ↗</a><a href="https://www.ad.co.kr/helpdesk/faq/list.cjsp">기존 고객센터 ↗</a><a href="./admin/">관리자</a></div>
+    </div>
+  </footer>
+  <dialog id="detail" aria-labelledby="detail-title">
+    <div class="dialog-top"><span id="detail-type" class="overline"></span><form method="dialog"><button class="close" aria-label="닫기">×</button></form></div>
+    <h2 id="detail-title"></h2><p id="detail-meta"></p><img id="detail-image" alt="" hidden><p id="detail-body"></p><a id="detail-link" class="external" target="_blank" rel="noopener noreferrer" hidden>원문 또는 자료 열기 ↗</a>
+  </dialog>
+</body>
+</html>
