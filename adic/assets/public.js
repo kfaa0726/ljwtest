@@ -7,7 +7,10 @@ const dialog = select("#detail");
 const queryInput = select("#query");
 const archiveTitle = select("#archive-title");
 let items = [];
-let selectedMedia = "";
+let selectedMedia = "TVCF";
+let pageNumber = 1;
+const pageSize = 15;
+const archiveYear = select("#archive-year");
 let query = "";
 let ready = false;
 
@@ -25,6 +28,7 @@ function openDetail(item) {
 
   const link = select("#detail-link");
   const url = httpsUrl(item.url);
+  link.textContent = item.kind === "archive" ? "광고정보센터 원문 보기 ↗" : "원문 또는 자료 열기 ↗";
   link.hidden = !url;
   if (url) link.href = url;
   else link.removeAttribute("href");
@@ -38,19 +42,45 @@ function detailButton(item, className) {
   return button;
 }
 
-function archiveCard(item) {
-  const button = detailButton(item, "archive-card");
-  const thumbnail = element("span", item.media || kinds[item.kind], "thumbnail");
-  const imageUrl = httpsUrl(item.image);
-  if (imageUrl) {
-    const image = element("img");
-    image.src = imageUrl;
-    image.alt = "";
-    image.loading = "lazy";
-    image.addEventListener("error", () => image.remove(), { once: true });
-    thumbnail.append(image);
+function resultTable(matches) {
+  const table = element("table", undefined, "archive-table");
+  const head = table.createTHead().insertRow();
+  for (const label of ["광고 제목", "브랜드", "등록일"]) {
+    const column = element("th", label);
+    column.scope = "col";
+    head.append(column);
   }
-  button.append(thumbnail, element("strong", item.title), element("span", [item.brand, item.date].filter(Boolean).join(" · "), "muted"));
+  const body = table.createTBody();
+  for (const item of matches) {
+    const row = body.insertRow();
+    const title = detailButton(item, "result-title");
+    title.textContent = item.title;
+    row.insertCell().append(title, element("span", item.media || kinds[item.kind], "muted result-type"));
+    row.insertCell().textContent = item.brand || "–";
+    row.insertCell().textContent = item.date || "–";
+  }
+  return table;
+}
+
+function pager(total) {
+  const nav = element("nav", undefined, "pager");
+  nav.setAttribute("aria-label", "자료 목록 페이지");
+  const current = element("span", `${pageNumber} / ${total}`, "muted");
+  const previous = pageButton("이전", -1, pageNumber === 1);
+  const next = pageButton("다음", 1, pageNumber === total);
+  nav.append(previous, current, next);
+  return nav;
+}
+
+function pageButton(label, offset, disabled) {
+  const button = element("button", label, "secondary");
+  button.type = "button";
+  button.disabled = disabled;
+  button.addEventListener("click", () => {
+    pageNumber += offset;
+    renderArchive();
+    archiveTitle.focus();
+  });
   return button;
 }
 
@@ -59,30 +89,33 @@ function renderArchive() {
   const words = query.toLocaleLowerCase().split(/\s+/).filter(Boolean);
   const matches = recent(source.filter((item) => {
     const haystack = [item.title, item.brand, item.body, item.media, kinds[item.kind], item.date].filter(Boolean).join(" ").toLocaleLowerCase();
-    return (!selectedMedia || item.media === selectedMedia) && words.every((word) => haystack.includes(word));
+    const year = item.date?.slice(0, 4);
+    const period = year === "2010" ? year : year?.slice(0, 3) + "0";
+    return (query || !selectedMedia || item.media === selectedMedia)
+      && (query || !archiveYear.value || archiveYear.value === period && Number(year) <= 2010)
+      && words.every((word) => haystack.includes(word));
   }));
-  archiveTitle.textContent = query ? "통합검색 결과" : "광고 아카이브";
-  select("#filters").hidden = Boolean(query);
+  archiveTitle.textContent = query ? "통합검색 결과" : selectedMedia === "TVCF" ? "TV CF 자료 목록" : "광고 자료 목록";
+  select(".archive-controls").hidden = Boolean(query);
+  select("#date-note").hidden = Boolean(query);
   select("#filters").querySelectorAll("button").forEach((button) => {
     button.setAttribute("aria-pressed", String(button.dataset.media === selectedMedia));
   });
-  archiveResults.replaceChildren();
-  if (query || matches.length) {
-    const count = element("p", query ? `“${query}” 검색 결과 ${matches.length}건` : `공개 자료 ${matches.length}건`, "muted result-count");
-    count.setAttribute("role", "status");
-    archiveResults.append(count);
-  }
+
+  const count = element("p", query ? `“${query}” 검색 결과 ${matches.length}건` : `총 ${matches.length.toLocaleString("ko-KR")}건`, "muted result-count");
+  count.setAttribute("role", "status");
+  archiveResults.replaceChildren(count);
   if (!matches.length) {
-    const title = query ? "일치하는 자료가 없습니다." : "이 분류에 등록된 광고물이 없습니다.";
-    const hint = query ? "다른 광고명, 브랜드 또는 자료명으로 검색해 보세요." : "기존 광고물DB는 위 링크에서 확인하실 수 있습니다.";
     const empty = element("div", undefined, "empty");
-    empty.append(element("strong", title), element("p", hint));
+    empty.append(element("strong", query ? "일치하는 자료가 없습니다." : "이 분류에 등록된 광고물이 없습니다."));
+    if (query) empty.append(element("p", "다른 광고명, 브랜드 또는 연도로 검색해 보세요."));
     archiveResults.append(empty);
     return;
   }
-  const grid = element("div", undefined, "archive-grid");
-  grid.append(...matches.map(archiveCard));
-  archiveResults.append(grid);
+  const start = (pageNumber - 1) * pageSize;
+  archiveResults.append(resultTable(matches.slice(start, start + pageSize)));
+  const total = Math.ceil(matches.length / pageSize);
+  if (total > 1) archiveResults.append(pager(total));
 }
 
 function renderInformation() {
@@ -134,7 +167,7 @@ select("#search").addEventListener("submit", (event) => {
   event.preventDefault();
   if (!ready) return;
   query = queryInput.value.trim();
-  selectedMedia = "";
+  pageNumber = 1;
   renderArchive();
   openArchive();
 });
@@ -143,7 +176,9 @@ select('.nav-links a[href="#archive"]').addEventListener("click", () => {
   if (!ready) return;
   query = "";
   queryInput.value = "";
-  selectedMedia = "";
+  selectedMedia = "TVCF";
+  archiveYear.value = "";
+  pageNumber = 1;
   renderArchive();
 });
 
@@ -154,10 +189,17 @@ for (const category of ["", ...media]) {
   button.disabled = true;
   button.addEventListener("click", () => {
     selectedMedia = category;
+    pageNumber = 1;
     renderArchive();
   });
   select("#filters").append(button);
 }
+
+archiveYear.addEventListener("change", () => {
+  if (!ready) return;
+  pageNumber = 1;
+  renderArchive();
+});
 
 try {
   const data = await readContent(new URL("../data/content.json", import.meta.url));

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="광고정보센터 임시 홈페이지. 광고 아카이브, 업계 동향과 자료를 검색하고 운영 안내를 확인하세요.">
+  <meta name="description" content="광고정보센터 임시 홈페이지. 1970년대부터 2010년까지의 TV 광고와 업계 자료를 검색하세요.">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>광고정보센터 ADIC</title>
   <link rel="stylesheet" href="./assets/style.css">
@@ -25,16 +25,14 @@
   <main id="main">
     <section class="hero wrap" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <p class="overline">ADVERTISING INFORMATION CENTER</p>
-        <h1 id="hero-title">한국 광고의<br>기록을 만나다<span>.</span></h1>
-        <p class="hero-description">광고 아카이브부터 업계 동향까지.<br>광고정보센터에서 필요한 자료를 찾아보세요.</p>
+        <h1 id="hero-title">옛날 TV 광고</h1>
+        <p class="hero-description">1970년대부터 2010년까지, 광고정보센터의 TV CF 기록을 찾아보세요.</p>
         <form id="search" class="search" role="search">
           <label class="sr-only" for="query">광고정보센터 통합검색</label>
-          <input id="query" name="q" type="search" placeholder="광고명, 브랜드, 자료명 검색" maxlength="120">
-          <button type="submit">검색 <span aria-hidden="true">↗</span></button>
+          <input id="query" name="q" type="search" placeholder="광고명, 브랜드 또는 등록 연도" maxlength="120">
+          <button type="submit">검색</button>
         </form>
       </div>
-      <div class="hero-image" aria-hidden="true"><span>ADIC / 광고 아카이브</span></div>
     </section>
     <div class="wrap">
       <section id="bulletin" class="bulletin" aria-label="운영 안내" hidden>
@@ -42,18 +40,22 @@
       </section>
       <section id="archive" class="section" aria-labelledby="archive-title">
         <div class="section-heading">
-          <div><p class="overline">AD ARCHIVE</p><h2 id="archive-title" tabindex="-1">광고 아카이브</h2></div>
+          <div><h2 id="archive-title" tabindex="-1">TV CF 자료 목록</h2></div>
           <a class="external" href="https://www.adic.or.kr/search/ad/metaSearch.cjsp">기존 광고물DB ↗</a>
         </div>
-        <div id="filters" class="filters" aria-label="광고 매체 선택"></div>
+        <div class="archive-controls">
+          <div id="filters" class="filters" role="group" aria-label="광고 매체 선택"></div>
+          <label id="year-filter" class="year-filter">등록 연대<select id="archive-year"><option value="">전체</option><option value="1970">1970년대</option><option value="1980">1980년대</option><option value="1990">1990년대</option><option value="2000">2000년대</option><option value="2010">2010년</option></select></label>
+        </div>
+        <p id="date-note" class="muted date-note">등록일은 광고정보센터 표기 기준입니다.</p>
         <div id="archive-results"></div>
       </section>
       <section id="information" class="section" aria-labelledby="information-title">
-        <div class="section-heading"><div><p class="overline">INDUSTRY &amp; RESOURCES</p><h2 id="information-title">광고계 소식과 자료</h2></div></div>
+        <div class="section-heading"><div><h2 id="information-title">광고계 소식과 자료</h2></div></div>
         <div id="information-results" class="info-grid"></div>
       </section>
       <section id="notice" class="section notice" aria-labelledby="notice-title">
-        <div class="section-heading"><div><p class="overline">NOTICE</p><h2 id="notice-title">공지사항</h2></div></div>
+        <div class="section-heading"><div><h2 id="notice-title">공지사항</h2></div></div>
         <div id="notice-results"></div>
       </section>
     </div>
