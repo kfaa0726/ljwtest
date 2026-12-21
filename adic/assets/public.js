@@ -257,12 +257,7 @@ function renderInformation() {
     }
     informationResults.append(card);
   }
-  const academy = element("section", undefined, "info-card");
-  academy.append(element("h3", "광고교육"));
-  const link = element("a", "한국광고아카데미 ↗", "info-link");
-  link.href = "https://adacademy.ad.co.kr/";
-  academy.append(link);
-  informationResults.append(academy);
+
 }
 
 function renderNotices(featuredNotice) {
