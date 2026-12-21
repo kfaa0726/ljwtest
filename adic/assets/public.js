@@ -1,4 +1,4 @@
-import { element, httpsUrl, kinds, media, readContent, recent, select } from "./shared.js";
+import { collections, element, httpsUrl, kinds, media, readContent, recent, select } from "./shared.js";
 
 const archiveResults = select("#archive-results");
 const informationResults = select("#information-results");
@@ -235,12 +235,19 @@ function inPeriod(date, selected) {
 
 function renderInformation() {
   for (const [kind, label] of Object.entries(kinds)) {
-    if (kind === "archive" || kind === "notices") continue;
+    if (["archive", "notices", "reports", ...collections.overseas].includes(kind)) continue;
     const card = element("section", undefined, "info-card");
     card.id = kind;
     const title = element("h3", label);
     title.tabIndex = -1;
     card.append(title);
+    if (kind === "magazine") {
+      const link = element("a", "광고회사 매거진과 리포트 보기 ↗", "info-link");
+      link.href = "./magazine/";
+      card.append(link);
+      informationResults.append(card);
+      continue;
+    }
     const entries = recent(items.filter((item) => item.kind === kind));
     if (!entries.length) card.append(element("p", "등록된 자료가 없습니다.", "muted"));
     for (const item of entries) {

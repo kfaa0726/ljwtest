@@ -1221,6 +1221,190 @@
       "brand": "트롬 스타일러",
       "date": "2010-12-31",
       "url": "https://www.ad.co.kr/ad/tv/show.cjsp?ukey=277339&oid="
+    },
+    {
+      "id": "ikea-pee-ad",
+      "kind": "overseas-print",
+      "title": "Pee Ad",
+      "brand": "IKEA",
+      "body": "스웨덴 잡지 광고에 임신 테스트 기능을 넣어 독자가 인쇄물에 직접 참여하게 만든 캠페인.",
+      "url": "https://www.dandad.org/work/d-ad-awards-archive/ikea-pee-ad",
+      "image": "https://media.dandad.org/images/3000x2400_fgToXJH.width-2800_LJAPTco2RDhmmj35.jpg"
+    },
+    {
+      "id": "ikea-sofa",
+      "kind": "overseas-print",
+      "title": "Sofa",
+      "brand": "IKEA",
+      "body": "독일 IKEA 캠페인. 같은 소파를 가족마다 다르게 받아들이는 상황을 제품 사진과 카피로 표현했다.",
+      "url": "https://adsspot.me/media/prints/ikea-sofa-99d5f425edc4",
+      "image": "https://fcdn.me/ebb/834/ikea-sofa-e2c7de56db96ea3702035b0667.jpg"
+    },
+    {
+      "id": "heinz-sketch-up",
+      "kind": "overseas-print",
+      "title": "Heinz Sketch Up",
+      "brand": "Heinz",
+      "body": "인도 인쇄 광고. 미로와 그림 그리기 지면을 이용해 케첩 용기의 사용성을 보여줬다.",
+      "url": "https://www.adsoftheworld.com/campaigns/heinz-sketch-up",
+      "image": "https://image.adsoftheworld.com/9ty0g1x0jzon2hydeqme7zzgjrqs"
+    },
+    {
+      "id": "lego-missing-piece",
+      "kind": "overseas-print",
+      "title": "Kidney, Lungs, Heart",
+      "brand": "LEGO",
+      "body": "장기 모양의 레고 조립물에서 빠진 블록을 통해 장기기증의 의미를 전달한다.",
+      "url": "https://www.adsoftheworld.com/campaigns/kidney",
+      "image": "https://image.adsoftheworld.com/o2gkw1pi4qgjbhz5erlidm6n799t"
+    },
+    {
+      "id": "marmite-ddb",
+      "kind": "overseas-print",
+      "title": "Butter, Honey, Marmalade",
+      "brand": "Marmite",
+      "body": "Marmite를 좋아하는 소비자가 다른 스프레드를 대하는 태도를 재치 있게 표현한 DDB의 인쇄 광고.",
+      "url": "https://www.adsoftheworld.com/campaigns/butter-honey-marmalade",
+      "image": "https://images.squarespace-cdn.com/content/v1/61d48f52ad2e910507ecb746/ba2c24dd-17eb-4c1e-856e-71dcf699c626/KH10554_MARMITE_DON%27T_SPREAD_THE_HATE_D48_HONEY.jpeg"
+    },
+    {
+      "id": "lego-imagination",
+      "kind": "overseas-print",
+      "title": "For Every Size of Imagination",
+      "brand": "LEGO",
+      "body": "작은 레고 블록과 큰 조립 작품을 한 지면에 배치해 상상력의 규모를 표현한 Ogilvy 인쇄 캠페인.",
+      "url": "https://www.adsoftheworld.com/campaigns/for-every-size-of-imagination",
+      "image": "https://wl-genial.cf.tsp.li/resize/728x/jpg/6d2/947/8c42195062b2a999f7ba42d305.jpg"
+    },
+    {
+      "id": "volvo-epic-split",
+      "kind": "overseas-video",
+      "title": "The Epic Split",
+      "brand": "Volvo Trucks",
+      "body": "장클로드 반담이 후진하는 두 트럭 사이에서 다리를 벌리는 장면으로 조향의 정밀함을 보여줬다.",
+      "url": "https://www.youtube.com/watch?v=M7FIvfx5J10"
+    },
+    {
+      "id": "adidas-you-got-this",
+      "kind": "overseas-video",
+      "title": "You Got This",
+      "brand": "adidas",
+      "body": "스포츠에서 느끼는 부담을 덜고 경기를 즐기자는 메시지를 담은 글로벌 브랜드 필름.",
+      "url": "https://www.youtube.com/watch?v=FzaS0V_FCrI"
+    },
+    {
+      "id": "dove-real-beauty",
+      "kind": "overseas-video",
+      "title": "Real Beauty Sketches",
+      "brand": "Dove",
+      "body": "자신의 설명과 타인의 설명으로 그린 두 초상화를 비교해 외모를 바라보는 시선을 다룬 캠페인.",
+      "url": "https://www.ogilvy.com/work/real-beauty-sketches"
+    },
+    {
+      "id": "always-keep-going",
+      "kind": "overseas-video",
+      "title": "#LikeAGirl — Keep Going",
+      "brand": "Always",
+      "body": "실패를 경험하더라도 계속 도전하는 모습을 통해 소녀들의 자신감을 응원하는 브랜드 필름.",
+      "url": "https://www.youtube.com/watch?v=o5anbWLjEys"
+    },
+    {
+      "id": "coke-hilltop",
+      "kind": "overseas-video",
+      "title": "Hilltop",
+      "brand": "Coca-Cola",
+      "body": "1971년 TV 광고. 여러 나라의 젊은이들이 언덕에서 함께 노래하는 장면으로 기억되는 캠페인.",
+      "url": "https://www.coca-colacompany.com/about-us/history/id-like-to-buy-the-world-a-coke"
+    },
+    {
+      "id": "cheil-magazine",
+      "kind": "magazine",
+      "title": "제일기획 매거진",
+      "brand": "제일기획",
+      "body": "브랜드 캠페인, 크리에이티브 사례, 마케팅 실무 칼럼을 소개합니다.",
+      "url": "https://www.ad.co.kr/journal/column/list.do?sectionUkey=12492&sourceUkey=473"
+    },
+    {
+      "id": "innocean-innosight",
+      "kind": "magazine",
+      "title": "이노사이트",
+      "brand": "이노션",
+      "body": "이노션의 캠페인 사례와 업계 인사이트, 회사 소식을 모아 보는 공식 채널입니다.",
+      "url": "https://innosight.innocean.com/"
+    },
+    {
+      "id": "hsad-zine",
+      "kind": "magazine",
+      "title": "HSADzine",
+      "brand": "HSAD",
+      "body": "광고·고객 경험 캠페인 제작기와 소비자·미디어 트렌드를 소개합니다.",
+      "url": "https://www.ad.co.kr/journal/column/list.do?source=HS+Ad"
+    },
+    {
+      "id": "daehong-dmag",
+      "kind": "magazine",
+      "title": "D 매거진",
+      "brand": "대홍기획",
+      "body": "캠페인 사례와 브랜드·소비자 트렌드를 다루는 대홍기획의 마케팅 매거진입니다.",
+      "url": "https://blog.daehong.com/"
+    },
+    {
+      "id": "mezzo-insight-m",
+      "kind": "magazine",
+      "title": "INSIGHT M",
+      "brand": "CJ메조미디어",
+      "body": "디지털 미디어와 마케팅 트렌드, 업종·타깃 분석 자료를 발행합니다.",
+      "url": "https://www.cjmezzomedia.com/insight-m"
+    },
+    {
+      "id": "mezzo-trend-2027",
+      "kind": "reports",
+      "title": "2027 광고·마케팅 트렌드 리포트",
+      "brand": "CJ메조미디어",
+      "body": "AI 추천이 소비자 구매에 미치는 영향과 OTT·FAST·DOOH의 맥락형 광고 흐름을 살펴봅니다.",
+      "url": "https://www.cjmezzomedia.co.kr/about-us/press/932",
+      "date": "2026-11-27"
+    },
+    {
+      "id": "incross-trend-2027",
+      "kind": "reports",
+      "title": "디지털 마케팅 트렌드 2027",
+      "brand": "인크로스",
+      "body": "기술, 플랫폼, 소비자, 크리에이터라는 네 관점에서 디지털 마케팅 시장을 분석합니다.",
+      "url": "https://www.incross.com/ko/insight/report.asp?idx=31196&mode=view&page=1&pageSize=12&searchStr=&serboardsort="
+    },
+    {
+      "id": "nas-npr-2026",
+      "kind": "reports",
+      "title": "2026 인터넷 이용자 조사 · NPR",
+      "brand": "케이티 나스미디어",
+      "body": "온라인 콘텐츠 이용과 검색, 쇼핑·멤버십 등 인터넷 이용자의 행동을 조사한 자료입니다.",
+      "url": "https://www.nasmedia.co.kr/NPR/2026/"
+    },
+    {
+      "id": "dmc-digital-ad-2026",
+      "kind": "reports",
+      "title": "2026 디지털 광고 시장 동향 보고서",
+      "brand": "DMC리포트",
+      "body": "국내외 디지털 광고 시장을 검색·소셜·동영상·DOOH 등 매체별로 살펴봅니다.",
+      "url": "https://www.dmcreport.co.kr/contentview?dr_code=DMCRPF2026366589"
+    },
+    {
+      "id": "mezzo-2026-fashion-finance",
+      "kind": "reports",
+      "title": "2026 패션·금융 업종 분석 리포트",
+      "brand": "CJ메조미디어",
+      "body": "패션·금융 업종의 소비자 구매 행동, 미디어 이용과 광고 집행 흐름을 다룹니다.",
+      "url": "https://uxn.tving.com/ko/news/cj%EB%A9%94%EC%A1%B0%EB%AF%B8%EB%94%94%EC%96%B4-2026-%ED%8C%A8%EC%85%98%C2%B7%EA%B8%88%EC%9C%B5-%EC%97%85%EC%A2%85-%EB%B6%84%EC%84%9D-%EB%A6%AC%ED%8F%AC%ED%8A%B8-%EB%B0%9C%ED%96%89/",
+      "date": "2026-10-01"
+    },
+    {
+      "id": "nas-2026-first-half",
+      "kind": "reports",
+      "title": "2026 상반기 디지털 미디어·마케팅 결산",
+      "brand": "케이티 나스미디어",
+      "body": "광고 지면, 운영 방식, 구매 방식의 변화를 중심으로 상반기 흐름을 정리했습니다.",
+      "url": "https://www.adic.or.kr/lit/report/show.do?ukey=193316"
     }
   ]
 }

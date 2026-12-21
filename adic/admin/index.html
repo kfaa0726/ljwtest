@@ -17,7 +17,7 @@
   </div></header>
   <main class="wrap admin-main">
     <h1>콘텐츠 관리자</h1>
-    <p>공지사항, 광고물과 업계 자료를 등록하고 공개 홈페이지에 반영합니다.</p>
+    <p>공지사항, 광고물, 매거진과 리포트를 등록하고 공개 홈페이지에 반영합니다.</p>
     <section class="admin-section" aria-labelledby="connect-title">
       <h2 id="connect-title">GitHub 연결</h2>
       <p class="muted"><a id="repo-link" class="external" href="https://github.com/kfaa0726/ljwtest">kfaa0726/ljwtest ↗</a> 저장소의 콘텐츠를 편집합니다.</p>
@@ -47,7 +47,7 @@
             <label>게시일<input name="date" type="date"></label>
             <label class="wide">제목<input name="title" maxlength="160" required></label>
             <label id="media-field" hidden>광고 매체<select id="media" name="media"></select></label>
-            <label id="brand-field" hidden>브랜드·광고주<input name="brand" maxlength="100"></label>
+            <label id="brand-field" hidden><span id="brand-label">브랜드·광고주</span><input name="brand" maxlength="100"></label>
             <label>자료·영상 링크<input name="url" type="url" maxlength="2000" placeholder="https://"></label>
             <label>썸네일 이미지 링크<input name="image" type="url" maxlength="2000" placeholder="https://"></label>
             <label class="wide">본문<textarea name="body" maxlength="12000" rows="5"></textarea></label>

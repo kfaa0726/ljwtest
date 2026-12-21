@@ -1,6 +1,12 @@
 export const kinds = {
   archive: "광고물DB", magazine: "매거진", resources: "전문자료",
   trends: "광고계동향", world: "애드월드", jobs: "채용정보", notices: "공지사항",
+  "overseas-print": "해외 인쇄광고", "overseas-video": "해외 영상광고", reports: "리포트",
+};
+
+export const collections = {
+  overseas: ["overseas-print", "overseas-video"],
+  magazine: ["magazine", "reports"],
 };
 
 export const media = ["TVCF", "인쇄광고", "라디오", "옥외광고", "온라인·모바일", "해외광고", "기타"];

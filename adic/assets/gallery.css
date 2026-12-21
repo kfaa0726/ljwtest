@@ -17,7 +17,7 @@
 .brand-name { font-size: .9rem; letter-spacing: -.015em; }
 .nav-links { gap: 26px; }
 .nav-links a { color: var(--muted); }
-.nav-links a:first-child { color: var(--ink); }
+.nav-links a[aria-current="page"] { color: var(--accent); text-decoration: underline; text-underline-offset: 5px; }
 .admin-link { color: var(--muted); }
 .hero { display: grid; grid-template-columns: .9fr 1.1fr; min-height: 345px; margin-top: 32px; padding: 16px; align-items: center; gap: 20px; border: 1px solid var(--rule); border-radius: 8px; overflow: hidden; background: #fafbf9; }
 .hero-copy { padding: 12px 10px 12px 28px; }

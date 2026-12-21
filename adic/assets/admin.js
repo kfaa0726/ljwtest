@@ -41,10 +41,13 @@ function option(value, name) {
   return item;
 }
 
+const brandKinds = new Set(["archive", "overseas-print", "overseas-video", "magazine", "reports"]);
+
 function updateEditorFields() {
-  const ad = editor.elements.kind.value === "archive";
-  select("#brand-field").hidden = !ad;
-  select("#media-field").hidden = !ad;
+  const kind = editor.elements.kind.value;
+  select("#brand-field").hidden = !brandKinds.has(kind);
+  select("#brand-label").textContent = ["magazine", "reports"].includes(kind) ? "발행처" : "브랜드·광고주";
+  select("#media-field").hidden = kind !== "archive";
 }
 
 function resetEditor() {
@@ -226,8 +229,11 @@ editor.addEventListener("submit", (event) => {
     }
   }
   const item = { id: editingId || crypto.randomUUID(), kind: input.kind, title };
-  for (const field of ["date", "body", "url", "image", "brand", "media"]) {
-    if (input[field] && (input.kind === "archive" || !["brand", "media"].includes(field))) item[field] = input[field].trim();
+  const fields = ["date", "body", "url", "image"];
+  if (brandKinds.has(item.kind)) fields.push("brand");
+  if (item.kind === "archive") fields.push("media");
+  for (const field of fields) {
+    if (input[field]?.trim()) item[field] = input[field].trim();
   }
   if (editingId) data.items = data.items.map((entry) => entry.id === editingId ? item : entry);
   else data.items.unshift(item);
