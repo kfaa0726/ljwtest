@@ -1,0 +1,378 @@
+{
+  "settings": {
+    "programName": "중소기업 인재브릿지 프로그램",
+    "deadline": "2026-12-31",
+    "launch": "2027년 1월 초 예정",
+    "email": "kosac@ad.co.kr",
+    "phone": "02-2144-0791",
+    "privacyRetention": "",
+    "acceptingApplications": true,
+    "supabaseUrl": "",
+    "supabaseAnonKey": ""
+  },
+  "companies": [
+    {
+      "id": "company-01",
+      "name": "(주)마더브레인",
+      "areas": [
+        "광고",
+        "홍보(PR)",
+        "마케팅",
+        "미디어·매체",
+        "디자인·영상"
+      ],
+      "region": "서울시 성동구",
+      "employees": 103,
+      "intro": "브랜드 광고와 디지털 마케팅을 수행하는 광고대행사입니다.",
+      "website": "https://www.motherbrain.co.kr/",
+      "active": true
+    },
+    {
+      "id": "company-02",
+      "name": "주식회사 엠서치마케팅",
+      "areas": [
+        "광고",
+        "마케팅"
+      ],
+      "region": "서울시 금천구",
+      "employees": 40,
+      "intro": "브랜딩과 세일즈를 위한 온라인 종합 마케팅을 운영합니다.",
+      "website": "https://msearch.co.kr/",
+      "active": true
+    },
+    {
+      "id": "company-03",
+      "name": "㈜크로스오버커뮤니케이션",
+      "areas": [
+        "광고",
+        "홍보(PR)",
+        "마케팅",
+        "미디어·매체",
+        "디자인·영상"
+      ],
+      "region": "서울시 강남구",
+      "employees": 35,
+      "intro": "브랜드 광고 전략과 디지털 마케팅을 기획·운영합니다.",
+      "website": "https://x-over.co.kr/",
+      "active": true
+    },
+    {
+      "id": "company-04",
+      "name": "주식회사 에이비오미디어",
+      "areas": [
+        "마케팅",
+        "미디어·매체",
+        "광고제작",
+        "디자인·영상"
+      ],
+      "region": "서울시 강서구",
+      "employees": 20,
+      "intro": "방송 예능과 디지털 콘텐츠의 기획·제작·유통을 진행합니다.",
+      "website": "https://www.abomedia.co.kr/",
+      "active": true
+    },
+    {
+      "id": "company-05",
+      "name": "주식회사 이엠씨지",
+      "areas": [
+        "광고",
+        "마케팅"
+      ],
+      "region": "서울시 용산구",
+      "employees": 5,
+      "intro": "생활 플랫폼과 항공기 매체를 활용한 광고 마케팅을 진행합니다.",
+      "website": "https://emcg.co.kr/",
+      "active": true
+    },
+    {
+      "id": "company-06",
+      "name": "㈜윗유",
+      "areas": [
+        "광고",
+        "마케팅",
+        "미디어·매체",
+        "광고제작",
+        "디자인·영상"
+      ],
+      "region": "서울시 강남구",
+      "employees": 50,
+      "intro": "숏폼 콘텐츠와 크리에이터 커머스, 마케팅 솔루션을 운영합니다.",
+      "website": "https://www.witu.co.kr/",
+      "active": true
+    },
+    {
+      "id": "company-07",
+      "name": "㈜지에이치케이글로벌",
+      "areas": [
+        "광고",
+        "마케팅",
+        "미디어·매체"
+      ],
+      "region": "서울시 강서구",
+      "employees": 7,
+      "intro": "광고·마케팅 및 미디어 분야 사업을 운영합니다.",
+      "website": "https://www.ghkglobal.co.kr/",
+      "active": true
+    },
+    {
+      "id": "company-08",
+      "name": "하이프렌즈",
+      "areas": [
+        "마케팅",
+        "퍼포먼스 마케팅"
+      ],
+      "region": "경기도 성남시",
+      "employees": 20,
+      "intro": "온라인 광고와 퍼포먼스 마케팅을 대행합니다.",
+      "website": "",
+      "active": true
+    },
+    {
+      "id": "company-09",
+      "name": "디포레스트",
+      "areas": [
+        "디자인·영상"
+      ],
+      "region": "서울시 금천구",
+      "employees": 6,
+      "intro": "패키지 디자인을 중심으로 브랜드 디자인을 진행합니다.",
+      "website": "https://dforest.kr/",
+      "active": true
+    },
+    {
+      "id": "company-10",
+      "name": "인스퍼레인",
+      "areas": [
+        "광고",
+        "홍보(PR)",
+        "마케팅",
+        "미디어·매체",
+        "디자인·영상"
+      ],
+      "region": "인천시 서구",
+      "employees": 5,
+      "intro": "브랜드 콘텐츠 기획과 온·오프라인 광고 마케팅을 진행합니다.",
+      "website": "https://www.inspirain.kr/",
+      "active": true
+    },
+    {
+      "id": "company-11",
+      "name": "㈜레인보우커뮤니케이션",
+      "areas": [
+        "광고",
+        "홍보(PR)"
+      ],
+      "region": "서울시 영등포구",
+      "employees": 77,
+      "intro": "광고와 홍보 분야의 커뮤니케이션 업무를 수행합니다.",
+      "website": "",
+      "active": true
+    },
+    {
+      "id": "company-12",
+      "name": "the SMC",
+      "areas": [
+        "광고",
+        "마케팅",
+        "광고제작",
+        "광고주"
+      ],
+      "region": "서울시 강남구",
+      "employees": 440,
+      "intro": "브랜드 미디어 운영과 콘텐츠 마케팅을 진행하는 소셜 콘텐츠 기업입니다.",
+      "website": "https://thesmc.co.kr/",
+      "active": true
+    },
+    {
+      "id": "company-13",
+      "name": "㈜모리엔티드",
+      "areas": [
+        "광고",
+        "마케팅",
+        "디자인·영상"
+      ],
+      "region": "서울시 서초구",
+      "employees": 14,
+      "intro": "데이터 기반 디지털 마케팅을 수행합니다.",
+      "website": "https://moriented.co.kr/",
+      "active": true
+    },
+    {
+      "id": "company-14",
+      "name": "㈜올케팅",
+      "areas": [
+        "광고",
+        "홍보(PR)",
+        "마케팅",
+        "미디어·매체",
+        "디자인·영상",
+        "광고주"
+      ],
+      "region": "경기도 성남시",
+      "employees": 19,
+      "intro": "데이터 분석을 바탕으로 온라인 커머스 광고를 운영합니다.",
+      "website": "",
+      "active": true
+    },
+    {
+      "id": "company-15",
+      "name": "작가의 탄생",
+      "areas": [
+        "광고",
+        "홍보(PR)",
+        "디자인·영상"
+      ],
+      "region": "소재지 미등록",
+      "employees": 5,
+      "intro": "그림책을 비롯한 콘텐츠를 기획·제작합니다.",
+      "website": "https://zaktan.com/",
+      "active": true
+    },
+    {
+      "id": "company-16",
+      "name": "㈜ 주군컴퍼니",
+      "areas": [
+        "광고",
+        "마케팅",
+        "미디어·매체",
+        "광고제작",
+        "디자인·영상"
+      ],
+      "region": "서울시 구로구",
+      "employees": 7,
+      "intro": "광고 기획과 제작, 디자인·영상 분야의 업무를 수행합니다.",
+      "website": "",
+      "active": true
+    },
+    {
+      "id": "company-17",
+      "name": "에이드리븐 주식회사",
+      "areas": [
+        "광고",
+        "마케팅",
+        "미디어·매체",
+        "광고제작",
+        "디자인·영상"
+      ],
+      "region": "서울시 강남구",
+      "employees": 31,
+      "intro": "이용자 데이터를 활용한 타깃 마케팅을 수행하는 애드테크 기업입니다.",
+      "website": "https://adriven.co/",
+      "active": true
+    },
+    {
+      "id": "company-18",
+      "name": "주식회사 기거코리아",
+      "areas": [
+        "광고",
+        "마케팅",
+        "AI 마케팅 솔루션"
+      ],
+      "region": "소재지 미등록",
+      "employees": 13,
+      "intro": "AI 마케팅 솔루션과 광고·마케팅 분야의 사업을 운영합니다.",
+      "website": "",
+      "active": true
+    }
+  ],
+  "jobs": [
+    {
+      "id": "job-01",
+      "companyId": "company-01",
+      "title": "퍼포먼스마케터 AE 경력직",
+      "career": "경력",
+      "employment": "정규직",
+      "region": "서울 성동구",
+      "start": "2026-12-14",
+      "end": "2027-02-12",
+      "url": "https://m.saramin.co.kr/job-search/view?rec_idx=55834796",
+      "source": "사람인",
+      "checked": "2026-12-21",
+      "active": true
+    },
+    {
+      "id": "job-02",
+      "companyId": "company-01",
+      "title": "디지털 콘텐츠부 경력직",
+      "career": "경력 5~10년",
+      "employment": "정규직",
+      "region": "서울 성동구",
+      "start": "2026-11-19",
+      "end": "2027-01-18",
+      "url": "https://m.saramin.co.kr/job-search/view?rec_idx=55620989",
+      "source": "사람인",
+      "checked": "2026-12-21",
+      "active": true
+    },
+    {
+      "id": "job-03",
+      "companyId": "company-04",
+      "title": "tvN 프로그램 조연출",
+      "career": "신입·경력",
+      "employment": "프리랜서",
+      "region": "서울 마포구",
+      "start": "2026-12-18",
+      "end": "",
+      "url": "https://www.mediajob.co.kr/recruit/recruit.htm?cmd=view&rec_idx=327497",
+      "source": "미디어잡",
+      "checked": "2026-12-21",
+      "active": true
+    },
+    {
+      "id": "job-04",
+      "companyId": "company-12",
+      "title": "콘텐츠 에디터 신입·경력",
+      "career": "신입·경력",
+      "employment": "정규직·계약직",
+      "region": "서울 강남구",
+      "start": "2026-12-09",
+      "end": "2027-01-13",
+      "url": "https://m.saramin.co.kr/job-search/view?rec_idx=55795975",
+      "source": "사람인",
+      "checked": "2026-12-21",
+      "active": true
+    },
+    {
+      "id": "job-05",
+      "companyId": "company-12",
+      "title": "글로벌 AE(영어) 신입·경력",
+      "career": "신입·경력",
+      "employment": "계약직",
+      "region": "서울 강남구",
+      "start": "2026-12-03",
+      "end": "2027-01-06",
+      "url": "https://m.saramin.co.kr/job-search/view?rec_idx=55742808",
+      "source": "사람인",
+      "checked": "2026-12-21",
+      "active": true
+    },
+    {
+      "id": "job-06",
+      "companyId": "company-15",
+      "title": "영상 촬영·편집 담당자",
+      "career": "경력무관",
+      "employment": "정규직·계약직",
+      "region": "경기 안양시",
+      "start": "2026-12-11",
+      "end": "2027-01-10",
+      "url": "https://job.incruit.com/jobdb_info/jobpost.asp?job=2612110000245",
+      "source": "인크루트",
+      "checked": "2026-12-21",
+      "active": true
+    },
+    {
+      "id": "job-07",
+      "companyId": "company-18",
+      "title": "AI 콘텐츠 크리에이터 인턴",
+      "career": "신입",
+      "employment": "인턴",
+      "region": "",
+      "start": "2026-12-01",
+      "end": "2026-12-31",
+      "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50459068",
+      "source": "잡코리아",
+      "checked": "2026-12-21",
+      "active": true
+    }
+  ]
+}

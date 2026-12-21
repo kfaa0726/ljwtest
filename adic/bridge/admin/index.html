@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; connect-src 'self' https://api.github.com https://*.supabase.co; base-uri 'none'; form-action 'none'">
+<title>인재브릿지 관리자 | ADIC</title>
+<link rel="stylesheet" href="../../assets/style.css"><link rel="stylesheet" href="../../assets/gallery.css"><link rel="stylesheet" href="../../assets/bridge.css?v=1">
+<script type="module" src="../../assets/bridge-admin.js?v=1"></script></head><body><header class="site-header"><div class="masthead wrap">
+      <a class="brand" href="../../" aria-label="광고정보센터 홈"><b>ADIC<span>.</span></b><span class="brand-name">광고정보센터</span></a>
+      <nav class="nav-links" aria-label="주 메뉴">
+        <a href="../../#archive">광고 아카이브</a><a href="../../overseas/">해외광고</a><a href="../../magazine/">매거진·리포트</a><a href="../" aria-current="page">인재브릿지</a><a href="../../#notice">공지사항</a>
+      </nav>
+      <a class="admin-link" href="../../admin/">관리자 ↗</a>
+    </div></header>
+<main class="wrap bridge-page">
+  <nav class="breadcrumb"><a href="../../admin/">콘텐츠 관리자</a><span>/</span><span>인재브릿지 관리</span></nav>
+  <div class="bridge-heading"><p class="bridge-kicker">관리자</p><h1>인재브릿지 관리</h1><p>기업 소개와 채용공고를 편집하고 참여 신청 내역을 정리합니다.</p></div>
+  <section class="bridge-panel" id="github-panel">
+    <h2>공개 정보 저장</h2><p>공개 기업과 공고만 GitHub에 저장됩니다. GitHub 저장소의 Contents 읽기·쓰기 권한이 있는 세분화 토큰으로 연결하세요.</p>
+    <form id="github-form" class="bridge-tools"><label class="bridge-field">GitHub 토큰<input id="github-token" type="password" autocomplete="off" required></label><button class="bridge-button" type="submit">연결</button></form>
+    <div class="bridge-actions"><button id="github-disconnect" type="button" class="bridge-button" hidden>연결 해제</button><button id="github-publish" type="button" class="bridge-button primary" disabled>GitHub에 공개 정보 저장</button></div>
+    <p id="github-status" class="bridge-status" role="status"></p>
+  </section>
+  <nav class="bridge-admin-tabs" aria-label="관리 항목">
+    <button class="bridge-button" type="button" data-admin-tab="companies" aria-pressed="true">참여기업</button>
+    <button class="bridge-button" type="button" data-admin-tab="jobs" aria-pressed="false">채용공고</button>
+    <button class="bridge-button" type="button" data-admin-tab="applications" aria-pressed="false">신청 내역</button>
+    <button class="bridge-button" type="button" data-admin-tab="settings" aria-pressed="false">프로그램 설정</button>
+  </nav>
+  <section id="public-editor" class="bridge-panel">
+    <h2 id="editor-heading">참여기업 관리</h2>
+    <div id="editor-list"></div>
+    <form id="record-form" hidden><h3 id="record-title"></h3><div id="record-fields" class="bridge-form-grid"></div>
+      <div class="bridge-actions"><button class="bridge-button primary" type="submit">변경 목록에 반영</button><button id="record-cancel" type="button" class="bridge-button">취소</button></div>
+    </form>
+  </section>
+  <section id="settings-panel" class="bridge-panel" hidden>
+    <h2>프로그램 설정</h2>
+    <form id="settings-form"><div id="settings-fields" class="bridge-form-grid"></div>
+      <div class="bridge-actions"><button class="bridge-button primary" type="submit">변경 목록에 반영</button></div>
+    </form>
+    <p class="bridge-note">온라인 접수는 Supabase 프로젝트, 권한 설정, 개인정보 보유기간을 모두 설정한 경우에만 활성화됩니다. 공개 키만 입력하세요.</p>
+  </section>
+  <section id="applications-panel" hidden>
+    <div class="bridge-panel"><h2>신청 내역</h2><p>온라인 접수 연결 시 관리자 계정으로 조회합니다. 이메일 신청은 아래 암호화 보관함에 가져와 정리할 수 있습니다.</p></div>
+    <div class="bridge-panel" id="online-panel" hidden>
+      <h2>온라인 접수</h2>
+      <form id="online-login"><div class="bridge-form-grid"><label class="bridge-field">관리자 이메일<input name="email" type="email" autocomplete="username" required></label>
+      <label class="bridge-field">비밀번호<input name="password" type="password" autocomplete="current-password" required></label></div>
+      <div class="bridge-actions"><button class="bridge-button" type="submit">로그인</button><button id="online-logout" class="bridge-button" type="button" hidden>로그아웃</button></div></form>
+      <p id="online-status" class="bridge-status" role="status"></p><div id="online-list"></div>
+    </div>
+    <div class="bridge-panel"><h2>이메일 신청 보관함</h2><p>보관함은 이 브라우저에 암호화해 저장됩니다. 비밀번호를 잊으면 복구할 수 없습니다.</p>
+      <form id="vault-login"><div class="bridge-form-grid">
+        <label class="bridge-field">보관함 비밀번호<input id="vault-password" type="password" minlength="12" autocomplete="off" required></label>
+        <label class="bridge-field" id="vault-confirm-label">새 보관함 비밀번호 확인<input id="vault-confirm" type="password" minlength="12" autocomplete="off"></label>
+      </div><div class="bridge-actions"><button id="vault-open" class="bridge-button" type="submit">보관함 열기</button><button id="vault-lock" class="bridge-button" type="button" hidden>잠그기</button></div></form>
+      <p id="vault-status" class="bridge-status" role="status"></p>
+      <div class="bridge-actions"><button id="vault-export" class="bridge-button" type="button" hidden>암호화 백업 저장</button>
+      <label class="bridge-field">암호화 백업 가져오기<input id="vault-file" type="file" accept=".json,application/json"></label></div>
+      <div id="vault-work" hidden>
+        <form id="import-form"><label class="bridge-field">이메일 신청 내용 붙여넣기<textarea id="import-text" rows="6" required></textarea></label>
+        <div class="bridge-actions"><button class="bridge-button" type="submit">보관함에 추가</button></div></form>
+        <div id="vault-list"></div>
+      </div>
+    </div>
+  </section>
+</main></body></html>

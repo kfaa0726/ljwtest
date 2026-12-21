@@ -1,12 +1,12 @@
 {
-  "featuredNotice": "temporary-home",
+  "featuredNotice": "site-guide",
   "items": [
     {
-      "id": "temporary-home",
+      "id": "site-guide",
       "kind": "notices",
-      "title": "광고정보센터 임시 홈페이지 이용 안내",
+      "title": "광고정보센터 이용 안내",
       "date": "2026-12-21",
-      "body": "이곳은 광고정보센터 임시 홈페이지입니다. 통합검색은 이 홈페이지에 등록된 공개 자료를 대상으로 합니다. 기존 서비스와 관련 기관은 각 메뉴의 링크에서 확인하실 수 있습니다."
+      "body": "광고 아카이브, 해외광고, 매거진·리포트와 인재브릿지 정보를 각 메뉴에서 확인하실 수 있습니다."
     },
     {
       "id": "adic-magazine",

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="중소기업 인재브릿지 참여기업과 채용 정보를 안내합니다."><meta name="referrer" content="strict-origin-when-cross-origin">
+<title>기업 참여 신청 | ADIC 광고정보센터</title>
+<link rel="stylesheet" href="../../assets/style.css"><link rel="stylesheet" href="../../assets/gallery.css"><link rel="stylesheet" href="../../assets/bridge.css?v=1">
+<script type="module" src="../../assets/bridge-apply.js?v=1"></script>
+</head><body><header class="site-header"><div class="masthead wrap">
+      <a class="brand" href="../../" aria-label="광고정보센터 홈"><b>ADIC<span>.</span></b><span class="brand-name">광고정보센터</span></a>
+      <nav class="nav-links" aria-label="주 메뉴">
+        <a href="../../#archive">광고 아카이브</a><a href="../../overseas/">해외광고</a><a href="../../magazine/">매거진·리포트</a><a href="../" aria-current="page">인재브릿지</a><a href="../../#notice">공지사항</a>
+      </nav>
+      <a class="admin-link" href="../../admin/">관리자 ↗</a>
+    </div></header><main id="main" class="wrap bridge-page">
+  <nav class="breadcrumb" aria-label="현재 위치"><a href="../../">홈</a><span>/</span><a href="../">인재브릿지</a><span>/</span><span>기업 참여 신청</span></nav>
+  <div class="bridge-heading"><p class="bridge-kicker">기업 담당자용</p><h1>기업 참여 신청</h1><p>기업 정보를 작성하고 신청서와 사업자등록증 제출 방법을 확인하세요.</p></div>
+  <div class="bridge-panel"><p id="apply-deadline"></p><div class="bridge-actions">
+    <a class="bridge-text-link" href="../forms/application.docx" download>신청서 양식 다운로드</a><a class="bridge-text-link" href="../forms/guide.pdf" download>모집 설명자료 다운로드</a>
+  </div></div>
+  <form id="application-form" class="bridge-panel">
+    <h2>기업 정보</h2><div class="bridge-form-grid">
+      <label class="bridge-field">기업명<input name="companyName" required maxlength="100"></label>
+      <label class="bridge-field">대표자명<input name="representative" required maxlength="60"></label>
+      <label class="bridge-field">사업자등록번호<input name="registrationNumber" required inputmode="numeric" pattern="[0-9]{3}-?[0-9]{2}-?[0-9]{5}" placeholder="000-00-00000" maxlength="12"></label>
+      <label class="bridge-field">임직원 수<input name="employees" type="number" min="1" max="100000" required></label>
+      <label class="bridge-field wide">기업 소재지<input name="address" required maxlength="200"></label>
+    </div>
+    <h3>주요 사업 분야</h3><p class="bridge-note">해당하는 분야를 모두 선택해 주세요.</p>
+    <div class="bridge-checks" id="application-areas"></div>
+    <label class="bridge-field" id="other-area-field" hidden>기타 사업 분야<input name="otherArea" maxlength="100"></label>
+    <h2>담당자 정보</h2><div class="bridge-form-grid">
+      <label class="bridge-field">성명<input name="contactName" required maxlength="60" autocomplete="name"></label>
+      <label class="bridge-field">직위<input name="position" required maxlength="60"></label>
+      <label class="bridge-field">연락처<input name="phone" type="tel" required maxlength="35" autocomplete="tel"></label>
+      <label class="bridge-field">이메일<input name="email" type="email" required maxlength="254" autocomplete="email"></label>
+    </div>
+    <h2 class="bridge-wide">확인 및 동의</h2>
+    <p class="bridge-note" id="privacy-notice"></p>
+    <label class="bridge-check"><input type="checkbox" name="consent" required> 담당자 정보의 신청 접수 및 연락 목적 제공에 동의합니다.</label>
+    <details class="bridge-note"><summary>상호 확인사항 보기</summary>
+      <ul>
+        <li>참여기업은 채용 과정과 채용 확정 시 관계 법령을 준수하고 적법한 근로조건을 보장해야 합니다.</li>
+        <li>연합회는 인재 추천과 채용 연계를 무료로 지원합니다. 면접, 선발, 근로계약과 채용 후 인사·노무관리는 기업이 자체 기준과 책임하에 진행합니다.</li>
+        <li>추천 인재의 개인정보는 채용 목적으로만 적법하게 이용·관리해야 합니다.</li>
+        <li>기업은 참여를 중단하거나 탈퇴할 수 있습니다. 연합회는 운영기준에 따라 참여 자격을 제한하거나 취소할 수 있습니다.</li>
+      </ul>
+    </details>
+    <label class="bridge-check"><input type="checkbox" name="terms" required> <span>채용 관계 법령 준수, 기업의 채용 책임 및 추천 인재 개인정보의 적법한 관리 등 신청서의 상호 확인사항을 확인했습니다.</span></label>
+    <div class="bridge-actions"><button class="bridge-button primary" id="submit-application" type="submit">신청서 작성</button></div>
+    <p id="application-status" class="bridge-status" role="status" aria-live="polite"></p>
+  </form>
+  <section class="bridge-panel" id="email-result" hidden><h2>이메일 제출</h2>
+    <p>아래 내용을 이메일로 보내고 사업자등록증 사본을 첨부해 주세요. 메일 발송 후 접수가 진행됩니다.</p>
+    <textarea id="application-text" class="bridge-form-output" readonly aria-label="이메일 신청 내용"></textarea>
+    <div class="bridge-actions"><a class="bridge-button primary" id="email-link">메일 작성 열기</a><button type="button" class="bridge-button" id="copy-application">내용 복사</button></div>
+  </section>
+</main><footer class="footer"><div class="wrap footer-inner"><div><a class="brand" href="../../"><b>ADIC<span>.</span></b><span class="brand-name">광고정보센터</span></a><p>한국광고총연합회 · 광고정보센터</p></div><div class="footer-links"><a href="../">인재브릿지</a><a href="../../admin/">관리자</a></div></div></footer></body></html>
