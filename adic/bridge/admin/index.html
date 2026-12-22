@@ -5,7 +5,7 @@
 <title>인재브릿지 관리자 | ADIC</title>
 <link rel="stylesheet" href="../../assets/style.css"><link rel="stylesheet" href="../../assets/gallery.css"><link rel="stylesheet" href="../../assets/bridge.css?v=1">
 <script src="../../../config.js"></script>
-<script type="module" src="../../assets/bridge-admin.js?v=shared-1"></script></head><body><header class="site-header"><div class="masthead wrap">
+<script type="module" src="../../assets/bridge-admin.js?v=email-1"></script></head><body><header class="site-header"><div class="masthead wrap">
       <a class="brand" href="../../" aria-label="광고정보센터 홈"><b>ADIC<span>.</span></b><span class="brand-name">광고정보센터</span></a>
       <nav class="nav-links" aria-label="주 메뉴">
         <a href="../../#archive">광고 아카이브</a><a href="../../overseas/">해외광고</a><a href="../../magazine/">매거진·리포트</a><a href="../" aria-current="page">인재브릿지</a><a href="../../#notice">공지사항</a>
@@ -51,9 +51,14 @@
     <div class="bridge-panel"><h2>신청 내역</h2><p>온라인 접수 연결 시 관리자 계정으로 조회합니다. 이메일 신청은 아래 암호화 보관함에 가져와 정리할 수 있습니다.</p></div>
     <div class="bridge-panel" id="online-panel" hidden>
       <h2>온라인 접수</h2>
-      <form id="online-login"><div class="bridge-form-grid"><label class="bridge-field">관리자 이메일<input name="email" type="email" autocomplete="username" required></label>
-      <label class="bridge-field">비밀번호<input name="password" type="password" autocomplete="current-password" required></label></div>
-      <div class="bridge-actions"><button class="bridge-button" type="submit">로그인</button><button id="online-logout" class="bridge-button" type="button" hidden>로그아웃</button></div></form>
+      <p>등록된 관리자 이메일로 로그인 링크를 받습니다.</p>
+      <form id="online-login"><div class="bridge-form-grid"><label class="bridge-field">관리자 이메일<input name="email" type="email" autocomplete="email" required></label></div>
+      <div class="bridge-actions"><button class="bridge-button" type="submit">로그인 링크 받기</button></div></form>
+      <form id="online-link-form" hidden><p class="bridge-note">메일의 링크가 이 화면으로 돌아오지 않는 경우, 링크를 열기 전에 복사해 아래에 붙여넣으세요. 로그인 링크를 다른 사람에게 공유하지 마세요.</p>
+        <label class="bridge-field">로그인 링크<input name="link" type="password" autocomplete="off" required></label>
+        <div class="bridge-actions"><button class="bridge-button" type="submit">링크로 로그인</button></div>
+      </form>
+      <button id="online-logout" class="bridge-button" type="button" hidden>로그아웃</button>
       <p id="online-status" class="bridge-status" role="status"></p><div id="online-list"></div>
     </div>
     <div class="bridge-panel"><h2>이메일 신청 보관함</h2><p>보관함은 이 브라우저에 암호화해 저장됩니다. 비밀번호를 잊으면 복구할 수 없습니다.</p>
