@@ -215,3 +215,20 @@ img[hidden] { display: none !important; }
 .gallery-description { white-space: pre-line; padding: 0 12px 10px; margin: 0; font-size: 13px; color: var(--muted); }
 .sponsor-description { white-space: pre-line; }
 .sponsor-material img + img { margin-top: 12px; }
+
+/* Guidelines shortcuts on the home page */
+.home-guidelines { margin-top: 32px; scroll-margin-top: 132px; }
+.home-guidelines-intro { margin: 12px 0; color: var(--muted); }
+.home-guidelines-links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.home-guidelines-links a { display: flex; align-items: center; gap: 10px; padding: 14px; border: 1px solid var(--line); border-radius: 8px; background: #faf9f6; color: var(--ink); font-weight: 700; }
+.home-guidelines-links a:hover { border-color: var(--accent); background: #f5f1e9; }
+.home-guidelines-links .guide-icon { width: 24px; height: 24px; color: var(--accent); flex: none; }
+.menu-icon { width: 24px; height: 24px; margin-bottom: 3px; }
+@media (max-width: 950px) {
+  .home-guidelines { scroll-margin-top: 80px; }
+}
+@media (max-width: 620px) {
+  .home-guidelines { margin-top: 24px; }
+  .home-guidelines-links { grid-template-columns: 1fr; gap: 7px; }
+  .home-guidelines-links a { padding: 10px 12px; }
+}
