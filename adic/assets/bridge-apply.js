@@ -17,7 +17,7 @@ try{
     form.hidden=true;$("#apply-deadline").textContent="현재 기업 참여 신청 접수가 종료되었습니다. "+s.email;
   }
   $("#apply-deadline").textContent=s.deadline?`모집 안내 마감 ${dateLabel(s.deadline)} · 문의 ${s.email}`:`문의 ${s.email}`;
-  $("#privacy-notice").textContent=`제공받는 곳은 한국광고총연합회입니다. 수집 항목은 담당자 성명, 직위, 연락처, 이메일이며 참여 신청 접수와 연락에 사용합니다. `+
+  $("#privacy-notice").textContent=`제공받는 곳은 한국광고총연합회입니다. 수집 항목은 대표자명, 담당자 성명, 직위, 연락처, 이메일이며 참여 신청 접수와 연락에 사용합니다. `+
     (s.privacyRetention?`보유기간 ${s.privacyRetention}.`:`보유기간은 ${s.email}로 문의해 주세요.`)+
     " 동의를 거부할 수 있으며, 동의하지 않으면 이 양식으로 신청할 수 없습니다.";
   $("#submit-application").textContent=config?"신청서 제출":"이메일 제출 내용 만들기";
