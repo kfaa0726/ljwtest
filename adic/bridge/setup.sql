@@ -1,11 +1,14 @@
 -- Supabase SQL Editor에서 전용 프로젝트에 한 번 실행합니다.
--- 관리자 계정은 Authentication에서 만든 뒤 아래 README의 방법으로 등록합니다.
+-- 관리자 이메일과 접수 기간은 운영자가 아래 예시에 따라 설정합니다.
 begin;
-create table if not exists public.bridge_admins (
-  user_id uuid primary key references auth.users(id) on delete cascade
-);
-alter table public.bridge_admins enable row level security;
-revoke all on public.bridge_admins from public, anon, authenticated;
+create schema if not exists bridge_private;
+revoke all on schema bridge_private from public;
+grant usage on schema bridge_private to anon, authenticated;
+create table bridge_private.admin_emails (email text primary key);
+alter table bridge_private.admin_emails enable row level security;
+revoke all on bridge_private.admin_emails from public, anon, authenticated;
+-- 관리자 이메일을 소문자로 등록하세요.
+-- insert into bridge_private.admin_emails(email) values ('admin@example.com');
 
 create table if not exists public.bridge_intake_settings (
   singleton boolean primary key default true check (singleton),
@@ -29,9 +32,18 @@ revoke all on public.bridge_applications from public, anon, authenticated;
 grant select, delete on public.bridge_applications to authenticated;
 grant update (status, note) on public.bridge_applications to authenticated;
 
-create or replace function public.bridge_is_admin()
+create function bridge_private.is_admin()
 returns boolean language sql stable security definer set search_path = ''
-as $$ select exists (select 1 from public.bridge_admins where user_id = (select auth.uid())) $$;
+as $$ select coalesce((select auth.jwt())->'amr' @> '[{"method":"otp"}]'::jsonb
+  or (select auth.jwt())->'amr' @> '[{"method":"magiclink"}]'::jsonb, false) and exists (
+  select 1 from auth.users u join bridge_private.admin_emails a on lower(u.email) = a.email
+  where u.id = (select auth.uid()) and u.email_confirmed_at is not null
+) $$;
+revoke all on function bridge_private.is_admin() from public;
+grant execute on function bridge_private.is_admin() to authenticated;
+create function public.bridge_is_admin()
+returns boolean language sql stable security invoker set search_path = ''
+as $$ select bridge_private.is_admin() $$;
 revoke all on function public.bridge_is_admin() from public, anon, authenticated;
 grant execute on function public.bridge_is_admin() to authenticated;
 
@@ -46,7 +58,7 @@ create policy bridge_admin_delete on public.bridge_applications for delete to au
   using ((select public.bridge_is_admin()));
 
 -- 공개 신청 전용 함수는 검증한 필드만 저장하고 접수번호만 반환합니다.
-create or replace function public.submit_bridge_application(p_payload jsonb)
+create function bridge_private.submit_application(p_payload jsonb)
 returns uuid language plpgsql security definer set search_path = ''
 as $$
 declare
@@ -66,7 +78,7 @@ begin
   foreach k in array array['companyName','representative','registrationNumber','employees','address','contactName','position','phone','email'] loop
     if jsonb_typeof(p_payload -> k) is distinct from 'string'
        or coalesce(char_length(btrim(p_payload ->> k)),0) = 0
-       or char_length(p_payload ->> k) > case when k = 'address' then 200 when k = 'email' then 254 else 100 end then
+       or char_length(p_payload ->> k) > (case when k = 'address' then 200 when k = 'email' then 254 else 100 end) then
       raise exception 'invalid application';
     end if;
     clean := clean || jsonb_build_object(k, btrim(p_payload ->> k));
@@ -104,6 +116,17 @@ begin
   return new_id;
 end;
 $$;
+revoke all on function bridge_private.submit_application(jsonb) from public;
+grant execute on function bridge_private.submit_application(jsonb) to anon, authenticated;
+create function public.submit_bridge_application(p_payload jsonb)
+returns uuid language sql security invoker set search_path = ''
+as $$ select bridge_private.submit_application(p_payload) $$;
 revoke all on function public.submit_bridge_application(jsonb) from public, anon, authenticated;
 grant execute on function public.submit_bridge_application(jsonb) to anon, authenticated;
+
+-- 실제 접수 기간에 맞춰 실행하세요.
+-- update public.bridge_intake_settings set enabled = true, accept_until = date '2026-12-31' where singleton;
+create extension if not exists pg_cron with schema pg_catalog;
+select cron.schedule('bridge_purge_expired', '15 18 * * *',
+  $job$delete from public.bridge_applications where created_at < now() - interval '5 years'$job$);
 commit;
