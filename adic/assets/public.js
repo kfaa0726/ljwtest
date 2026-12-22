@@ -1,3 +1,4 @@
+import { legacyUrl, preservedUrl, readPreserved } from "./preserved.js";
 import { catalogPager, loadOriginalLists, mergeOriginalLists } from "./catalog.js";
 import { collections, element, httpsUrl, kinds, media, readContent, recent, select } from "./shared.js";
 
@@ -18,6 +19,7 @@ const periods = [["", "전체 연대"], ["1970", "1970년대"], ["1980", "1980�
 const pageSize = 12;
 let items = [];
 let previews = {};
+let preserved = {};
 let period = "";
 let layout = "grid";
 let pageNumber = 1;
@@ -26,16 +28,17 @@ let ready = false;
 
 function artwork(item) {
   const ad = previews[item.id] || {};
+  const saved = preserved[item.id] || {};
   const source = httpsUrl(item.url);
   const isDirectVideo = source && /\.mp4$/i.test(new URL(source).pathname);
   const original = !ad.source || ad.source === item.url;
-  const suppliedImage = httpsUrl(item.image);
+  const suppliedImage = preservedUrl(saved.image) || (!legacyUrl(item.image) ? httpsUrl(item.image) : "");
   const featuredImage = original && ad.featured ? new URL("./stills/featured.webp", import.meta.url).href : "";
   return {
-    image: suppliedImage || featuredImage || (original ? httpsUrl(ad.image) : ""),
+    image: suppliedImage || featuredImage || (original ? (!legacyUrl(ad.image) ? httpsUrl(ad.image) : "") : ""),
     tile: original && !suppliedImage && !featuredImage ? ad.tile : undefined,
     duration: original ? ad.duration : undefined,
-    video: isDirectVideo ? source : (original ? httpsUrl(ad.video) : ""),
+    video: preservedUrl(saved.video) || (isDirectVideo && !legacyUrl(source) ? source : (original && !legacyUrl(ad.video) ? httpsUrl(ad.video) : "")),
   };
 }
 
@@ -50,7 +53,7 @@ function openDetail(item) {
   select("#detail-type").textContent = item.media || kinds[item.kind];
   select("#detail-title").textContent = item.title;
   select("#detail-meta").textContent = [item.brand, item.date, durationText(ad.duration)].filter(Boolean).join(" · ");
-  select("#detail-body").textContent = item.body || "";
+  select("#detail-body").textContent = item.body || (ad.video ? "" : "이 자료는 목록 정보만 보존되어 있으며 재생 가능한 영상 파일이 없습니다.");
   select("#video-error").hidden = true;
 
   detailImage.hidden = !ad.image || Boolean(ad.video);
@@ -64,7 +67,7 @@ function openDetail(item) {
   }
 
   const link = select("#detail-link");
-  const url = httpsUrl(item.url);
+  const url = legacyUrl(item.url) ? "" : httpsUrl(item.url);
   link.textContent = item.kind === "archive" ? "원문 보기 ↗" : "자료 열기 ↗";
   link.hidden = !url;
   if (url) link.href = url;
@@ -328,6 +331,7 @@ try {
   items = mergeOriginalLists(original.items, local);
   if (original.incomplete) select("#date-note").textContent += " 원본 목록 일부를 불러오지 못했습니다.";
   previews = mediaData || {};
+  preserved = await readPreserved();
   ready = true;
   renderArchive();
   renderFeatured();

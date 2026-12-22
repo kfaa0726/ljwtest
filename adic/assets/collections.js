@@ -1,3 +1,4 @@
+import { legacyUrl, preservedUrl, readPreserved } from "./preserved.js";
 import { catalogPager, loadOriginalLists, mergeOriginalLists } from "./catalog.js";
 import { collections, element, httpsUrl, kinds, readContent, recent, select } from "./shared.js";
 
@@ -27,7 +28,7 @@ function youtubeId(value) {
 }
 
 function coverUrl(item) {
-  const image = httpsUrl(item.image);
+  const image = item.savedImage || (!legacyUrl(item.image) ? httpsUrl(item.image) : "");
   const id = item.kind === "overseas-video" ? youtubeId(item.url) : "";
   return image || (id ? `https://i.ytimg.com/vi/${id}/hqdefault.jpg` : "");
 }
@@ -65,8 +66,8 @@ function openAd(item) {
   area.replaceChildren();
 
   const id = item.kind === "overseas-video" ? youtubeId(item.url) : "";
-  const source = httpsUrl(item.url);
-  const video = httpsUrl(item.video) || source;
+  const source = legacyUrl(item.url) ? "" : httpsUrl(item.url);
+  const video = item.savedVideo || (!legacyUrl(item.video) ? httpsUrl(item.video) : "") || source;
   const mp4 = item.kind === "overseas-video" && video && /\.mp4$/i.test(new URL(video).pathname);
   if (id) {
     const player = element("iframe", undefined, "creative-player");
@@ -83,9 +84,11 @@ function openAd(item) {
     player.playsInline = true;
     area.append(player);
   } else {
-    addImage(area, coverUrl(item), item.title);
+    const images = item.savedImages.length ? item.savedImages : [coverUrl(item)];
+    for (const image of images) addImage(area, image, item.title);
   }
   area.hidden = !area.childElementCount;
+  if (area.hidden && !item.body) select("#creative-description").textContent = "이 자료는 목록 정보만 보존되어 있습니다.";
 
   const link = select("#creative-source");
   link.hidden = !source;
@@ -125,8 +128,20 @@ function publicationCard(item) {
   }
   if (details(item)) card.append(element("p", details(item), "publication-publisher"));
   card.append(element("h3", item.title));
-  if (item.body) card.append(element("p", item.body, "publication-description"));
-  const href = httpsUrl(item.url);
+  if (item.savedBody) {
+    const full = element("details");
+    full.append(element("summary", "보존 기사 보기"));
+    const body = element("p", item.savedBody, "publication-description");
+    body.style.whiteSpace = "pre-line";
+    full.append(body);
+    for (const image of item.savedImages) addImage(full, image, item.title);
+    card.append(full);
+  } else if (item.body) {
+    card.append(element("p", item.body, "publication-description"));
+  } else if (legacyUrl(item.url)) {
+    card.append(element("p", "목록 정보만 보존", "muted"));
+  }
+  const href = legacyUrl(item.url) ? "" : httpsUrl(item.url);
   if (href) {
     const link = sourceLink(item, item.kind === "reports" ? "리포트 보기 ↗" : "매거진 보기 ↗");
     link.className = "external publication-link";
@@ -217,12 +232,23 @@ queryField.addEventListener("search", () => {
 });
 
 try {
-  const [data, original] = await Promise.all([
+  const [data, original, preserved] = await Promise.all([
     readContent(new URL("../data/content.json", import.meta.url)),
     loadOriginalLists(ads ? ["print", "video"] : ["mag"]),
+    readPreserved(),
   ]);
   const local = data.items.filter((item) => item && sections.includes(item.kind) && typeof item.title === "string");
-  items = mergeOriginalLists(original.items, local);
+  items = mergeOriginalLists(original.items, local).map((item) => {
+    const saved = preserved[item.id] || {};
+    return {
+      ...item,
+      body: ads ? saved.body || item.body : item.body,
+      savedBody: saved.body,
+      savedImage: preservedUrl(saved.image),
+      savedImages: (saved.images || []).map(preservedUrl),
+      savedVideo: preservedUrl(saved.video),
+    };
+  });
   incomplete = original.incomplete;
   ready = true;
   render();
