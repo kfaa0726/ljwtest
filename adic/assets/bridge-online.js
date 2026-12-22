@@ -50,24 +50,51 @@ async function refresh(){
   items=result;render();message(`신청 ${items.length}건을 불러왔습니다.`);
 }
 function clear(){
-  token=undefined;items=[];$("#online-list").replaceChildren();$("#online-logout").hidden=true;
-  $("#online-login button[type=submit]").hidden=false;$("#online-login").reset();
+  token=undefined;items=[];$("#online-list").replaceChildren();
+  $("#online-logout").hidden=true;$("#online-login").hidden=false;
+  $("#online-link-form").hidden=true;$("#online-link-form").reset();
+}
+async function finish(candidate){
+  try{
+    const allowed=await supa(config,"/rest/v1/rpc/bridge_is_admin",{method:"POST",body:{},token:candidate});
+    if(allowed!==true)throw new Error();
+    token=candidate;await refresh();
+    $("#online-login").hidden=true;$("#online-link-form").hidden=true;$("#online-logout").hidden=false;
+  }catch{clear();message("관리자 권한을 확인할 수 없습니다. 등록된 이메일로 받은 링크를 사용해 주세요.",true);}
 }
 export function initOnline(settings){
   config=supabaseConfig(settings);$("#online-panel").hidden=!config;clear();
   if(!config)return;
+  const hash=new URLSearchParams(location.hash.slice(1));
+  const incoming=hash.get("access_token"),error=hash.get("error");
+  if(incoming||error){
+    history.replaceState(null,"",location.pathname+location.search);
+    if(incoming)finish(incoming);
+    else message("로그인 링크가 만료되었거나 유효하지 않습니다. 새 링크를 받아 주세요.",true);
+  }
 }
 $("#online-login").addEventListener("submit",async e=>{
   e.preventDefault();if(!config)return;
-  const f=e.target,email=f.elements.email.value,password=f.elements.password.value;f.elements.password.value="";
+  const f=e.target,email=f.elements.email.value.trim(),b=f.querySelector("button");b.disabled=true;
   try{
-    const session=await supa(config,"/auth/v1/token?grant_type=password",{method:"POST",body:{email,password}});
+    const redirect=location.origin+location.pathname;
+    await supa(config,"/auth/v1/otp?redirect_to="+encodeURIComponent(redirect),{method:"POST",body:{email,create_user:true}});
+    $("#online-link-form").hidden=false;
+    message("로그인 링크 요청을 처리했습니다. 이메일을 확인해 주세요.");
+  }catch{message("메일 요청에 실패했습니다. 잠시 후 다시 시도하거나 Supabase 이메일 설정을 확인해 주세요.",true);}
+  finally{b.disabled=false;}
+});
+$("#online-link-form").addEventListener("submit",async e=>{
+  e.preventDefault();if(!config)return;
+  const f=e.target,raw=f.elements.link.value.trim(),b=f.querySelector("button");f.elements.link.value="";b.disabled=true;
+  try{
+    const url=new URL(raw),type=url.searchParams.get("type"),hash=url.searchParams.get("token_hash")||url.searchParams.get("token");
+    if(url.origin!==config.url||url.pathname!=="/auth/v1/verify"||!["signup","magiclink","email"].includes(type)||!hash)throw new Error();
+    const session=await supa(config,"/auth/v1/verify",{method:"POST",body:{token_hash:hash,type}});
     if(!session?.access_token)throw new Error();
-    const allowed=await supa(config,"/rest/v1/rpc/bridge_is_admin",{method:"POST",body:{},token:session.access_token});
-    if(allowed!==true)throw new Error();
-    token=session.access_token;
-    await refresh();$("#online-logout").hidden=false;f.querySelector("button[type=submit]").hidden=true;
-  }catch{clear();message("로그인하지 못했습니다. 계정과 관리자 등록 여부를 확인해 주세요.",true);}
+    await finish(session.access_token);
+  }catch{message("링크를 확인할 수 없습니다. 새 링크를 받아 다시 시도해 주세요.",true);}
+  finally{b.disabled=false;}
 });
 $("#online-logout").addEventListener("click",async()=>{
   const t=token;clear();
